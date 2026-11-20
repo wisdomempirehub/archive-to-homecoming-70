@@ -9,50 +9,706 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteAboutRouteImport } from './routes/_site.about'
+import { Route as SiteContactRouteImport } from './routes/_site.contact'
+import { Route as SiteDonateRouteImport } from './routes/_site.donate'
+import { Route as SiteGetInvolvedRouteImport } from './routes/_site.get-involved'
+import { Route as SiteRequestAssistanceRouteImport } from './routes/_site.request-assistance'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAboutRouteImport } from './routes/_authenticated/admin.about'
+import { Route as AuthenticatedAdminAssistanceRouteImport } from './routes/_authenticated/admin.assistance'
+import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin.campaigns'
+import { Route as AuthenticatedAdminDonationsRouteImport } from './routes/_authenticated/admin.donations'
+import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminPostsRouteImport } from './routes/_authenticated/admin.posts'
+import { Route as AuthenticatedAdminProgramsRouteImport } from './routes/_authenticated/admin.programs'
+import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated/admin.projects'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authenticated/admin.team'
+import { Route as AuthenticatedAdminVolunteersRouteImport } from './routes/_authenticated/admin.volunteers'
+import { Route as SiteCampaignsIndexRouteImport } from './routes/_site.campaigns.index'
+import { Route as SiteCampaignsSlugRouteImport } from './routes/_site.campaigns.$slug'
+import { Route as SiteNewsIndexRouteImport } from './routes/_site.news.index'
+import { Route as SiteNewsSlugRouteImport } from './routes/_site.news.$slug'
+import { Route as SiteProgramsIndexRouteImport } from './routes/_site.programs.index'
+import { Route as SiteProgramsSlugRouteImport } from './routes/_site.programs.$slug'
+import { Route as SiteProjectsIndexRouteImport } from './routes/_site.projects.index'
+import { Route as SiteProjectsSlugRouteImport } from './routes/_site.projects.$slug'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAboutRoute = SiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactRoute = SiteContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteDonateRoute = SiteDonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteGetInvolvedRoute = SiteGetInvolvedRouteImport.update({
+  id: '/get-involved',
+  path: '/get-involved',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteRequestAssistanceRoute = SiteRequestAssistanceRouteImport.update({
+  id: '/request-assistance',
+  path: '/request-assistance',
+  getParentRoute: () => SiteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminAboutRoute = AuthenticatedAdminAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminAssistanceRoute =
+  AuthenticatedAdminAssistanceRouteImport.update({
+    id: '/assistance',
+    path: '/assistance',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCampaignsRoute =
+  AuthenticatedAdminCampaignsRouteImport.update({
+    id: '/campaigns',
+    path: '/campaigns',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminDonationsRoute =
+  AuthenticatedAdminDonationsRouteImport.update({
+    id: '/donations',
+    path: '/donations',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMessagesRoute =
+  AuthenticatedAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPostsRoute = AuthenticatedAdminPostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminProgramsRoute =
+  AuthenticatedAdminProgramsRouteImport.update({
+    id: '/programs',
+    path: '/programs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProjectsRoute =
+  AuthenticatedAdminProjectsRouteImport.update({
+    id: '/projects',
+    path: '/projects',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminTeamRoute = AuthenticatedAdminTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminVolunteersRoute =
+  AuthenticatedAdminVolunteersRouteImport.update({
+    id: '/volunteers',
+    path: '/volunteers',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const SiteCampaignsIndexRoute = SiteCampaignsIndexRouteImport.update({
+  id: '/campaigns/',
+  path: '/campaigns/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCampaignsSlugRoute = SiteCampaignsSlugRouteImport.update({
+  id: '/campaigns/$slug',
+  path: '/campaigns/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNewsIndexRoute = SiteNewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNewsSlugRoute = SiteNewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProgramsIndexRoute = SiteProgramsIndexRouteImport.update({
+  id: '/programs/',
+  path: '/programs/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProgramsSlugRoute = SiteProgramsSlugRouteImport.update({
+  id: '/programs/$slug',
+  path: '/programs/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProjectsIndexRoute = SiteProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/about': typeof SiteAboutRoute
+  '/contact': typeof SiteContactRoute
+  '/donate': typeof SiteDonateRoute
+  '/get-involved': typeof SiteGetInvolvedRoute
+  '/request-assistance': typeof SiteRequestAssistanceRoute
+  '/admin/about': typeof AuthenticatedAdminAboutRoute
+  '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
+  '/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/posts': typeof AuthenticatedAdminPostsRoute
+  '/admin/programs': typeof AuthenticatedAdminProgramsRoute
+  '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
+  '/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/news/$slug': typeof SiteNewsSlugRoute
+  '/programs/$slug': typeof SiteProgramsSlugRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/campaigns/': typeof SiteCampaignsIndexRoute
+  '/news/': typeof SiteNewsIndexRoute
+  '/programs/': typeof SiteProgramsIndexRoute
+  '/projects/': typeof SiteProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/about': typeof SiteAboutRoute
+  '/contact': typeof SiteContactRoute
+  '/donate': typeof SiteDonateRoute
+  '/get-involved': typeof SiteGetInvolvedRoute
+  '/request-assistance': typeof SiteRequestAssistanceRoute
+  '/admin/about': typeof AuthenticatedAdminAboutRoute
+  '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
+  '/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/posts': typeof AuthenticatedAdminPostsRoute
+  '/admin/programs': typeof AuthenticatedAdminProgramsRoute
+  '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
+  '/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/news/$slug': typeof SiteNewsSlugRoute
+  '/programs/$slug': typeof SiteProgramsSlugRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/campaigns': typeof SiteCampaignsIndexRoute
+  '/news': typeof SiteNewsIndexRoute
+  '/programs': typeof SiteProgramsIndexRoute
+  '/projects': typeof SiteProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_site': typeof SiteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_site/about': typeof SiteAboutRoute
+  '/_site/contact': typeof SiteContactRoute
+  '/_site/donate': typeof SiteDonateRoute
+  '/_site/get-involved': typeof SiteGetInvolvedRoute
+  '/_site/request-assistance': typeof SiteRequestAssistanceRoute
+  '/_site/': typeof SiteIndexRoute
+  '/_authenticated/admin/about': typeof AuthenticatedAdminAboutRoute
+  '/_authenticated/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
+  '/_authenticated/admin/donations': typeof AuthenticatedAdminDonationsRoute
+  '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/posts': typeof AuthenticatedAdminPostsRoute
+  '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
+  '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/_authenticated/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
+  '/_site/campaigns/$slug': typeof SiteCampaignsSlugRoute
+  '/_site/news/$slug': typeof SiteNewsSlugRoute
+  '/_site/programs/$slug': typeof SiteProgramsSlugRoute
+  '/_site/projects/$slug': typeof SiteProjectsSlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_site/campaigns/': typeof SiteCampaignsIndexRoute
+  '/_site/news/': typeof SiteNewsIndexRoute
+  '/_site/programs/': typeof SiteProgramsIndexRoute
+  '/_site/projects/': typeof SiteProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/admin'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/get-involved'
+    | '/request-assistance'
+    | '/admin/about'
+    | '/admin/assistance'
+    | '/admin/campaigns'
+    | '/admin/donations'
+    | '/admin/messages'
+    | '/admin/posts'
+    | '/admin/programs'
+    | '/admin/projects'
+    | '/admin/settings'
+    | '/admin/team'
+    | '/admin/volunteers'
+    | '/campaigns/$slug'
+    | '/news/$slug'
+    | '/programs/$slug'
+    | '/projects/$slug'
+    | '/admin/'
+    | '/campaigns/'
+    | '/news/'
+    | '/programs/'
+    | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/get-involved'
+    | '/request-assistance'
+    | '/admin/about'
+    | '/admin/assistance'
+    | '/admin/campaigns'
+    | '/admin/donations'
+    | '/admin/messages'
+    | '/admin/posts'
+    | '/admin/programs'
+    | '/admin/projects'
+    | '/admin/settings'
+    | '/admin/team'
+    | '/admin/volunteers'
+    | '/campaigns/$slug'
+    | '/news/$slug'
+    | '/programs/$slug'
+    | '/projects/$slug'
+    | '/admin'
+    | '/campaigns'
+    | '/news'
+    | '/programs'
+    | '/projects'
+  id:
+    | '__root__'
+    | '/_authenticated'
+    | '/_site'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/admin'
+    | '/_site/about'
+    | '/_site/contact'
+    | '/_site/donate'
+    | '/_site/get-involved'
+    | '/_site/request-assistance'
+    | '/_site/'
+    | '/_authenticated/admin/about'
+    | '/_authenticated/admin/assistance'
+    | '/_authenticated/admin/campaigns'
+    | '/_authenticated/admin/donations'
+    | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/posts'
+    | '/_authenticated/admin/programs'
+    | '/_authenticated/admin/projects'
+    | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/team'
+    | '/_authenticated/admin/volunteers'
+    | '/_site/campaigns/$slug'
+    | '/_site/news/$slug'
+    | '/_site/programs/$slug'
+    | '/_site/projects/$slug'
+    | '/_authenticated/admin/'
+    | '/_site/campaigns/'
+    | '/_site/news/'
+    | '/_site/programs/'
+    | '/_site/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  SiteRoute: typeof SiteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/about': {
+      id: '/_site/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof SiteAboutRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/contact': {
+      id: '/_site/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof SiteContactRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/donate': {
+      id: '/_site/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof SiteDonateRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/get-involved': {
+      id: '/_site/get-involved'
+      path: '/get-involved'
+      fullPath: '/get-involved'
+      preLoaderRoute: typeof SiteGetInvolvedRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/request-assistance': {
+      id: '/_site/request-assistance'
+      path: '/request-assistance'
+      fullPath: '/request-assistance'
+      preLoaderRoute: typeof SiteRequestAssistanceRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/about': {
+      id: '/_authenticated/admin/about'
+      path: '/about'
+      fullPath: '/admin/about'
+      preLoaderRoute: typeof AuthenticatedAdminAboutRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/assistance': {
+      id: '/_authenticated/admin/assistance'
+      path: '/assistance'
+      fullPath: '/admin/assistance'
+      preLoaderRoute: typeof AuthenticatedAdminAssistanceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/campaigns': {
+      id: '/_authenticated/admin/campaigns'
+      path: '/campaigns'
+      fullPath: '/admin/campaigns'
+      preLoaderRoute: typeof AuthenticatedAdminCampaignsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/donations': {
+      id: '/_authenticated/admin/donations'
+      path: '/donations'
+      fullPath: '/admin/donations'
+      preLoaderRoute: typeof AuthenticatedAdminDonationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/messages': {
+      id: '/_authenticated/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/posts': {
+      id: '/_authenticated/admin/posts'
+      path: '/posts'
+      fullPath: '/admin/posts'
+      preLoaderRoute: typeof AuthenticatedAdminPostsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/programs': {
+      id: '/_authenticated/admin/programs'
+      path: '/programs'
+      fullPath: '/admin/programs'
+      preLoaderRoute: typeof AuthenticatedAdminProgramsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/projects': {
+      id: '/_authenticated/admin/projects'
+      path: '/projects'
+      fullPath: '/admin/projects'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/team': {
+      id: '/_authenticated/admin/team'
+      path: '/team'
+      fullPath: '/admin/team'
+      preLoaderRoute: typeof AuthenticatedAdminTeamRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/volunteers': {
+      id: '/_authenticated/admin/volunteers'
+      path: '/volunteers'
+      fullPath: '/admin/volunteers'
+      preLoaderRoute: typeof AuthenticatedAdminVolunteersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_site/campaigns/': {
+      id: '/_site/campaigns/'
+      path: '/campaigns'
+      fullPath: '/campaigns/'
+      preLoaderRoute: typeof SiteCampaignsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/campaigns/$slug': {
+      id: '/_site/campaigns/$slug'
+      path: '/campaigns/$slug'
+      fullPath: '/campaigns/$slug'
+      preLoaderRoute: typeof SiteCampaignsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/news/': {
+      id: '/_site/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof SiteNewsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/news/$slug': {
+      id: '/_site/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof SiteNewsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/programs/': {
+      id: '/_site/programs/'
+      path: '/programs'
+      fullPath: '/programs/'
+      preLoaderRoute: typeof SiteProgramsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/programs/$slug': {
+      id: '/_site/programs/$slug'
+      path: '/programs/$slug'
+      fullPath: '/programs/$slug'
+      preLoaderRoute: typeof SiteProgramsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/projects/': {
+      id: '/_site/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof SiteProjectsIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/projects/$slug': {
+      id: '/_site/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof SiteProjectsSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAboutRoute: typeof AuthenticatedAdminAboutRoute
+  AuthenticatedAdminAssistanceRoute: typeof AuthenticatedAdminAssistanceRoute
+  AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
+  AuthenticatedAdminDonationsRoute: typeof AuthenticatedAdminDonationsRoute
+  AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminPostsRoute: typeof AuthenticatedAdminPostsRoute
+  AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
+  AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminTeamRoute: typeof AuthenticatedAdminTeamRoute
+  AuthenticatedAdminVolunteersRoute: typeof AuthenticatedAdminVolunteersRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAboutRoute: AuthenticatedAdminAboutRoute,
+  AuthenticatedAdminAssistanceRoute: AuthenticatedAdminAssistanceRoute,
+  AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
+  AuthenticatedAdminDonationsRoute: AuthenticatedAdminDonationsRoute,
+  AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminPostsRoute: AuthenticatedAdminPostsRoute,
+  AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
+  AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminTeamRoute: AuthenticatedAdminTeamRoute,
+  AuthenticatedAdminVolunteersRoute: AuthenticatedAdminVolunteersRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface SiteRouteChildren {
+  SiteAboutRoute: typeof SiteAboutRoute
+  SiteContactRoute: typeof SiteContactRoute
+  SiteDonateRoute: typeof SiteDonateRoute
+  SiteGetInvolvedRoute: typeof SiteGetInvolvedRoute
+  SiteRequestAssistanceRoute: typeof SiteRequestAssistanceRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteCampaignsSlugRoute: typeof SiteCampaignsSlugRoute
+  SiteNewsSlugRoute: typeof SiteNewsSlugRoute
+  SiteProgramsSlugRoute: typeof SiteProgramsSlugRoute
+  SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteCampaignsIndexRoute: typeof SiteCampaignsIndexRoute
+  SiteNewsIndexRoute: typeof SiteNewsIndexRoute
+  SiteProgramsIndexRoute: typeof SiteProgramsIndexRoute
+  SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteAboutRoute: SiteAboutRoute,
+  SiteContactRoute: SiteContactRoute,
+  SiteDonateRoute: SiteDonateRoute,
+  SiteGetInvolvedRoute: SiteGetInvolvedRoute,
+  SiteRequestAssistanceRoute: SiteRequestAssistanceRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteCampaignsSlugRoute: SiteCampaignsSlugRoute,
+  SiteNewsSlugRoute: SiteNewsSlugRoute,
+  SiteProgramsSlugRoute: SiteProgramsSlugRoute,
+  SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteCampaignsIndexRoute: SiteCampaignsIndexRoute,
+  SiteNewsIndexRoute: SiteNewsIndexRoute,
+  SiteProgramsIndexRoute: SiteProgramsIndexRoute,
+  SiteProjectsIndexRoute: SiteProjectsIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  SiteRoute: SiteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

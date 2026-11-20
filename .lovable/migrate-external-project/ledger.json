@@ -1,0 +1,12 @@
+[
+{"capability":"code","source":"TanStack Start app (public site + admin CMS)","outcome":"migrate","status":"in_progress","next_action":"copy source"},
+{"capability":"schema","source":"9 SQL migrations (drizzle/migrations)","outcome":"migrate","status":"pending","next_action":"apply to Lovable Cloud"},
+{"capability":"records","source":"previous database (no export attached); starter settings/programmes seeded by migration","outcome":"migrate","status":"pending","next_action":"request CSV exports"},
+{"capability":"auth identities","source":"email/password accounts, first signup becomes admin","outcome":"migrate","status":"pending","next_action":"request user export"},
+{"capability":"authorization","source":"user_roles + has_role/is_staff RLS","outcome":"migrate","status":"pending","next_action":"apply with schema"},
+{"capability":"uploaded file bytes","source":"private 'media' bucket","outcome":"migrate","status":"pending","next_action":"recreate bucket; files need re-upload/export"},
+{"capability":"AI cause matcher","source":"AI Gateway via LOVABLE_API_KEY","outcome":"preserve","status":"pending","next_action":"verify after Cloud"},
+{"capability":"online payments","source":"none (pledges only)","outcome":"accepted-absent","status":"verified","next_action":"none"},
+{"capability":"schedules/webhooks","source":"none found","outcome":"accepted-absent","status":"verified","next_action":"none"},
+{"capability":"verification","source":"-","outcome":"migrate","status":"pending","next_action":"build + browse"}
+]
