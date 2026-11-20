@@ -263,6 +263,128 @@ export type Database = {
           },
         ]
       }
+      event_registrations: {
+        Row: {
+          attended: boolean
+          checked_in_at: string | null
+          consent: boolean
+          created_at: string
+          email: string
+          event_id: string
+          full_name: string
+          id: string
+          notes: string | null
+          organization: string | null
+          phone: string | null
+        }
+        Insert: {
+          attended?: boolean
+          checked_in_at?: string | null
+          consent: boolean
+          created_at?: string
+          email: string
+          event_id: string
+          full_name: string
+          id?: string
+          notes?: string | null
+          organization?: string | null
+          phone?: string | null
+        }
+        Update: {
+          attended?: boolean
+          checked_in_at?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string
+          event_id?: string
+          full_name?: string
+          id?: string
+          notes?: string | null
+          organization?: string | null
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_registrations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          archived: boolean
+          capacity: number | null
+          country: string
+          created_at: string
+          description: string
+          district: string | null
+          ends_at: string
+          id: string
+          image_url: string | null
+          organizer_email: string | null
+          organizer_name: string
+          organizer_phone: string | null
+          published: boolean
+          registration_deadline: string | null
+          registration_enabled: boolean
+          slug: string
+          starts_at: string
+          status: string
+          title: string
+          updated_at: string
+          venue: string
+        }
+        Insert: {
+          archived?: boolean
+          capacity?: number | null
+          country?: string
+          created_at?: string
+          description?: string
+          district?: string | null
+          ends_at: string
+          id?: string
+          image_url?: string | null
+          organizer_email?: string | null
+          organizer_name?: string
+          organizer_phone?: string | null
+          published?: boolean
+          registration_deadline?: string | null
+          registration_enabled?: boolean
+          slug: string
+          starts_at: string
+          status?: string
+          title: string
+          updated_at?: string
+          venue?: string
+        }
+        Update: {
+          archived?: boolean
+          capacity?: number | null
+          country?: string
+          created_at?: string
+          description?: string
+          district?: string | null
+          ends_at?: string
+          id?: string
+          image_url?: string | null
+          organizer_email?: string | null
+          organizer_name?: string
+          organizer_phone?: string | null
+          published?: boolean
+          registration_deadline?: string | null
+          registration_enabled?: boolean
+          slug?: string
+          starts_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           created_at: string
@@ -858,6 +980,7 @@ export type Database = {
       }
     }
     Functions: {
+      event_registration_count: { Args: { _event_id: string }; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
