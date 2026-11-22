@@ -13,6 +13,7 @@ export const NAV = [
   { to: "/campaigns", label: "Campaigns" },
   { to: "/news", label: "News" },
   { to: "/events", label: "Events" },
+  { to: "/partnerships", label: "Partnerships" },
   { to: "/get-involved", label: "Get involved" },
   { to: "/request-assistance", label: "Request help" },
   { to: "/contact", label: "Contact" },
@@ -50,7 +51,7 @@ export function SiteHeader() {
             <span className="truncate text-xs text-emerald">{s?.motto ?? "Serving Humanity. Inspiring Hope."}</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 min-[1600px]:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -68,7 +69,7 @@ export function SiteHeader() {
           </Button>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft min-[1600px]:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -79,7 +80,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background min-[1600px]:hidden">
           <div className="container-site flex flex-col py-3">
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-soft" activeProps={{ className: "text-navy bg-soft" }}>

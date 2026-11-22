@@ -32,3 +32,8 @@
 - [ ] Expand article records, secure scheduled visibility, and rich-text editing.
 - [ ] Add publishing workspace, category/tag browsing, featured articles, galleries, sharing and related articles.
 - [ ] Verify publishing, scheduling, draft privacy and public read-back; remove temporary records.
+
+# Phase 11: Partnerships
+- [ ] Add administrator-only partner records and approved public listing.
+- [ ] Add partnership opportunities and private inquiries in Messages.
+- [ ] Verify publication permissions, inquiry delivery, and mobile layout.

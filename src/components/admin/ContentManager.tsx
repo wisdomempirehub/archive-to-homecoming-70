@@ -17,6 +17,7 @@ import { CollectionEditor, type CollectionColumn } from "./CollectionEditor";
 import { collectionItems } from "@/lib/programmes";
 import { ProjectFinanceEditor } from "./ProjectFinanceEditor";
 import { validateFinance, validateProjectDates } from "@/lib/projects";
+import { partnerSchema } from "@/lib/partnerships";
 
 export type Field =
   | { name: string; label: string; type: "text" | "textarea" | "longtext" | "number" | "image" | "date"; required?: boolean }
@@ -27,7 +28,7 @@ export type Field =
 type Row = { id: string; published: boolean; title: string; slug: string; archived?: boolean; finance?: Partial<import("@/lib/projects").ProjectFinance>; position?: string; image_url?: string | null; cover_url?: string | null; published_at?: string | null; created_at?: string; updated_at?: string; [k: string]: any };
 
 export function ContentManager({ table, title, singular, fields, orderBy = "sort_order", defaults = {}, publicPath, nameLabel = "Title", approvalRequired = false }: {
-  table: "programs" | "projects" | "posts" | "about_sections" | "team_members" | "campaigns";
+  table: "programs" | "projects" | "posts" | "about_sections" | "team_members" | "campaigns" | "partners";
   title: string;
   singular: string;
   fields: Field[];
@@ -62,6 +63,10 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
       const payload: any = { ...row };
       const finance = payload.finance;
       delete payload.finance;
+      if (table === "partners") {
+        Object.assign(payload, partnerSchema.parse(payload));
+        if (payload.published && !confirm("Confirm this is a real partnership, verified and approved by the foundation, before publishing.")) return;
+      }
       if (table === "projects") {
         validateProjectDates(payload.start_date, payload.end_date);
         if (!finance) throw new Error("Wait for financial records to load before saving.");
@@ -89,6 +94,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
 
   const toggle = useMutation({
     mutationFn: async (r: Row) => {
+      if (table === "partners" && !r.published && !confirm("Confirm this is a real partnership, verified and approved by the foundation, before publishing.")) return;
       const patch: any = { published: !r.published };
       if (table === "posts" && !r.published && !r.published_at) patch.published_at = new Date().toISOString();
       const { error } = await supabase.from(table).update(patch as never).eq("id", r.id);
@@ -143,7 +149,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
                   <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-soft">{img && <img src={img} alt="" className="h-full w-full object-cover" />}</div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-navy">{r.title}</p>
-                    <p className="truncate text-xs text-muted-foreground">{table === "team_members" ? r.position : `${publicPath}${table === "about_sections" ? "#" : "/"}${r.slug}`}</p>
+                    <p className="truncate text-xs text-muted-foreground">{table === "partners" ? r["category"] : table === "team_members" ? r.position : `${publicPath}${table === "about_sections" ? "#" : "/"}${r.slug}`}</p>
                   </div>
                   <span className={`hidden rounded-full px-2.5 py-1 text-xs font-semibold sm:inline ${r.published ? "bg-emerald text-secondary-foreground" : "bg-muted text-muted-foreground"}`}>{r.archived ? "Archived" : r.published ? "Published" : "Draft"}</span>
                   {table === "projects" && <Button variant="ghost" size="icon" disabled={archive.isPending} aria-label={r.archived ? "Restore project" : "Archive project"} title={r.archived ? "Restore project" : "Archive project"} onClick={() => archive.mutate(r)}>{r.archived ? <ArchiveRestore /> : <Archive />}</Button>}
