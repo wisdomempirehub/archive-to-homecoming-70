@@ -17,9 +17,8 @@ export function DocumentUpload({ value, onChange, label }: { value?: string | nu
       const path = `documents/${crypto.randomUUID()}.pdf`;
       const { error } = await supabase.storage.from('media').upload(path, file, { contentType: 'application/pdf' });
       if (error) throw error;
-      const signed = await supabase.storage.from('media').createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
-      if (signed.error) throw signed.error;
-      onChange(signed.data.signedUrl);
+      // Store only the private file reference; public pages request a short-lived link while the project is published.
+      onChange(`media:${path}`);
       toast.success('Document uploaded');
     } catch (error) { toast.error(error instanceof Error ? error.message : 'Upload failed'); }
     finally { setBusy(false); if (ref.current) ref.current.value = ''; }

@@ -10,6 +10,7 @@ export function publicFigures(f: ProjectFinance) {
 }
 export function safeProjectLinks(value: Json | undefined) {
   return collectionItems(value).filter(item => {
+    if (/^media:documents\/[0-9a-f-]{36}\.pdf$/.test(item['url'] ?? '')) return !!item['label']?.trim();
     try { const url = new URL(item['url'] ?? ''); return url.protocol === 'https:' && !!item['label']?.trim(); } catch { return false; }
   });
 }

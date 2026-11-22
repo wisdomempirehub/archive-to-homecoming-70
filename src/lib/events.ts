@@ -79,10 +79,15 @@ export const eventQuery = (slug: string) => queryOptions({
 
 function cell(v: string | number | boolean | null | undefined) {
   const s = v == null ? "" : String(v);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return csvSafe(s);
 }
 export function attendeesCsv(ev: EventRow, regs: EventRegistration[]): string {
   const rows = [["Event", "Full name", "Email", "Phone", "Organisation", "Notes", "Registered (EAT)", "Attended"]];
   for (const r of regs) rows.push([ev.title, r.full_name, r.email, r.phone ?? "", r.organization ?? "", r.notes ?? "", `${formatEventDate(r.created_at)} ${formatEventTime(r.created_at)}`, r.attended ? "Yes" : "No"]);
   return rows.map((r) => r.map(cell).join(",")).join("\n");
+}
+
+function csvSafe(raw: string): string {
+  const s = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }

@@ -38,7 +38,7 @@ export const volunteerHoursSchema = z.object({
 
 function csvCell(value: string | number | null | undefined): string {
   const s = value == null ? "" : String(value);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return csvSafe(s);
 }
 
 export function volunteerApplicationsCsv(apps: VolunteerApplication[], hoursByApp: Record<string, number>): string {
@@ -59,4 +59,9 @@ export function downloadCsv(filename: string, csv: string) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function csvSafe(raw: string): string {
+  const s = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
