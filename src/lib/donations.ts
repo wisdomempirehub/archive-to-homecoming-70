@@ -71,7 +71,8 @@ export function campaignUpdates(value: Campaign["updates"]) {
 
 function csvCell(value: string | number | null | undefined) {
   const text = value == null ? "" : String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 export function donationsToCsv(rows: Donation[]) {

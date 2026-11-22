@@ -33,7 +33,7 @@ use the editor.
 - Public pages live under the `_site` pathless layout; admin pages under `_authenticated/admin*`. Why: shared header/footer vs. separate dashboard shell.
 - All site content (settings, programs, projects, posts, messages) is read/written via the browser Supabase client with RLS; staff access via `has_role`/`is_staff`. Why: CMS editable without code.
 - The `media` storage bucket is private; images store long-lived signed URLs, but project PDFs store a `media:` path reference resolved by a server function into a 5-minute link only while the project is published. Why: unpublishing withdraws documents. Why: public images without a public bucket.
-- First account to sign up becomes admin (DB trigger); later accounts need a role row. Why: bootstrap without manual DB work.
+- No automatic admin grant on signup; every staff account needs a role row added by an admin. Why: prevents strangers claiming admin.
 - About subsections and leadership profiles use dedicated publication-gated CMS records; only admins may modify them, and public queries filter published rows with deterministic display ordering. Why: draft approval must never expose unverified content or identities.
 - AI features run in server functions (`*.functions.ts` + `*.server.ts`) via the AI Gateway and ground answers only in published CMS records. Why: keeps keys server-side and prevents invented claims.
 - Project financial source records are staff-only; public reads use the masked public_project_finances view and published, unarchived project queries. Why: undisclosed budgets and unverified achievements must never reach public clients, including related-project listings.
