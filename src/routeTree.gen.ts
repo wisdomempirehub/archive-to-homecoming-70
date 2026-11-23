@@ -39,6 +39,8 @@ import { Route as SiteCampaignsIndexRouteImport } from './routes/_site.campaigns
 import { Route as SiteCampaignsSlugRouteImport } from './routes/_site.campaigns.$slug'
 import { Route as SiteEventsIndexRouteImport } from './routes/_site.events.index'
 import { Route as SiteEventsSlugRouteImport } from './routes/_site.events.$slug'
+import { Route as SiteGalleryIndexRouteImport } from './routes/_site.gallery.index'
+import { Route as SiteGallerySlugRouteImport } from './routes/_site.gallery.$slug'
 import { Route as SiteNewsIndexRouteImport } from './routes/_site.news.index'
 import { Route as SiteNewsSlugRouteImport } from './routes/_site.news.$slug'
 import { Route as SiteProgramsIndexRouteImport } from './routes/_site.programs.index'
@@ -204,6 +206,16 @@ const SiteEventsSlugRoute = SiteEventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteGalleryIndexRoute = SiteGalleryIndexRouteImport.update({
+  id: '/gallery/',
+  path: '/gallery/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteGallerySlugRoute = SiteGallerySlugRouteImport.update({
+  id: '/gallery/$slug',
+  path: '/gallery/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteNewsIndexRoute = SiteNewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -261,12 +273,14 @@ export interface FileRoutesByFullPath {
   '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/events/$slug': typeof SiteEventsSlugRoute
+  '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/campaigns/': typeof SiteCampaignsIndexRoute
   '/events/': typeof SiteEventsIndexRoute
+  '/gallery/': typeof SiteGalleryIndexRoute
   '/news/': typeof SiteNewsIndexRoute
   '/programs/': typeof SiteProgramsIndexRoute
   '/projects/': typeof SiteProjectsIndexRoute
@@ -296,12 +310,14 @@ export interface FileRoutesByTo {
   '/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/events/$slug': typeof SiteEventsSlugRoute
+  '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/campaigns': typeof SiteCampaignsIndexRoute
   '/events': typeof SiteEventsIndexRoute
+  '/gallery': typeof SiteGalleryIndexRoute
   '/news': typeof SiteNewsIndexRoute
   '/programs': typeof SiteProgramsIndexRoute
   '/projects': typeof SiteProjectsIndexRoute
@@ -335,12 +351,14 @@ export interface FileRoutesById {
   '/_authenticated/admin/volunteers': typeof AuthenticatedAdminVolunteersRoute
   '/_site/campaigns/$slug': typeof SiteCampaignsSlugRoute
   '/_site/events/$slug': typeof SiteEventsSlugRoute
+  '/_site/gallery/$slug': typeof SiteGallerySlugRoute
   '/_site/news/$slug': typeof SiteNewsSlugRoute
   '/_site/programs/$slug': typeof SiteProgramsSlugRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_site/campaigns/': typeof SiteCampaignsIndexRoute
   '/_site/events/': typeof SiteEventsIndexRoute
+  '/_site/gallery/': typeof SiteGalleryIndexRoute
   '/_site/news/': typeof SiteNewsIndexRoute
   '/_site/programs/': typeof SiteProgramsIndexRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
@@ -373,12 +391,14 @@ export interface FileRouteTypes {
     | '/admin/volunteers'
     | '/campaigns/$slug'
     | '/events/$slug'
+    | '/gallery/$slug'
     | '/news/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin/'
     | '/campaigns/'
     | '/events/'
+    | '/gallery/'
     | '/news/'
     | '/programs/'
     | '/projects/'
@@ -408,12 +428,14 @@ export interface FileRouteTypes {
     | '/admin/volunteers'
     | '/campaigns/$slug'
     | '/events/$slug'
+    | '/gallery/$slug'
     | '/news/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin'
     | '/campaigns'
     | '/events'
+    | '/gallery'
     | '/news'
     | '/programs'
     | '/projects'
@@ -446,12 +468,14 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/volunteers'
     | '/_site/campaigns/$slug'
     | '/_site/events/$slug'
+    | '/_site/gallery/$slug'
     | '/_site/news/$slug'
     | '/_site/programs/$slug'
     | '/_site/projects/$slug'
     | '/_authenticated/admin/'
     | '/_site/campaigns/'
     | '/_site/events/'
+    | '/_site/gallery/'
     | '/_site/news/'
     | '/_site/programs/'
     | '/_site/projects/'
@@ -676,6 +700,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteEventsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/gallery/': {
+      id: '/_site/gallery/'
+      path: '/gallery'
+      fullPath: '/gallery/'
+      preLoaderRoute: typeof SiteGalleryIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/gallery/$slug': {
+      id: '/_site/gallery/$slug'
+      path: '/gallery/$slug'
+      fullPath: '/gallery/$slug'
+      preLoaderRoute: typeof SiteGallerySlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/news/': {
       id: '/_site/news/'
       path: '/news'
@@ -779,11 +817,13 @@ interface SiteRouteChildren {
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCampaignsSlugRoute: typeof SiteCampaignsSlugRoute
   SiteEventsSlugRoute: typeof SiteEventsSlugRoute
+  SiteGallerySlugRoute: typeof SiteGallerySlugRoute
   SiteNewsSlugRoute: typeof SiteNewsSlugRoute
   SiteProgramsSlugRoute: typeof SiteProgramsSlugRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteCampaignsIndexRoute: typeof SiteCampaignsIndexRoute
   SiteEventsIndexRoute: typeof SiteEventsIndexRoute
+  SiteGalleryIndexRoute: typeof SiteGalleryIndexRoute
   SiteNewsIndexRoute: typeof SiteNewsIndexRoute
   SiteProgramsIndexRoute: typeof SiteProgramsIndexRoute
   SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
@@ -799,11 +839,13 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteIndexRoute: SiteIndexRoute,
   SiteCampaignsSlugRoute: SiteCampaignsSlugRoute,
   SiteEventsSlugRoute: SiteEventsSlugRoute,
+  SiteGallerySlugRoute: SiteGallerySlugRoute,
   SiteNewsSlugRoute: SiteNewsSlugRoute,
   SiteProgramsSlugRoute: SiteProgramsSlugRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteCampaignsIndexRoute: SiteCampaignsIndexRoute,
   SiteEventsIndexRoute: SiteEventsIndexRoute,
+  SiteGalleryIndexRoute: SiteGalleryIndexRoute,
   SiteNewsIndexRoute: SiteNewsIndexRoute,
   SiteProgramsIndexRoute: SiteProgramsIndexRoute,
   SiteProjectsIndexRoute: SiteProjectsIndexRoute,

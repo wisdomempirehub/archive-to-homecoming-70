@@ -37,3 +37,8 @@
 - [x] Add administrator-only partner records and approved public listing.
 - [x] Add partnership opportunities and private inquiries in Messages.
 - [x] Verify publication permissions, inquiry delivery, and mobile layout.
+
+# Phase 12: Media gallery
+- [ ] Add private albums/media storage with consent and safeguarding publication checks.
+- [ ] Add photo/video browsing, albums, project/event galleries and administrator media management.
+- [ ] Verify uploads, consent gates, visibility, deletion, and desktop/mobile presentation.

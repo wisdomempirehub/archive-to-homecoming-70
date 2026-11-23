@@ -385,6 +385,122 @@ export type Database = {
         }
         Relationships: []
       }
+      gallery_albums: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          event_id: string | null
+          id: string
+          project_id: string | null
+          published: boolean
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string
+          event_id?: string | null
+          id?: string
+          project_id?: string | null
+          published?: boolean
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          event_id?: string | null
+          id?: string
+          project_id?: string | null
+          published?: boolean
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gallery_albums_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gallery_albums_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gallery_items: {
+        Row: {
+          album_id: string
+          alt_text: string
+          caption: string
+          category: string
+          consent_confirmed: boolean
+          created_at: string
+          featured: boolean
+          id: string
+          kind: string
+          published: boolean
+          safeguarding_confirmed: boolean
+          sort_order: number
+          storage_path: string
+          thumbnail_path: string
+        }
+        Insert: {
+          album_id: string
+          alt_text?: string
+          caption?: string
+          category?: string
+          consent_confirmed?: boolean
+          created_at?: string
+          featured?: boolean
+          id?: string
+          kind: string
+          published?: boolean
+          safeguarding_confirmed?: boolean
+          sort_order?: number
+          storage_path: string
+          thumbnail_path: string
+        }
+        Update: {
+          album_id?: string
+          alt_text?: string
+          caption?: string
+          category?: string
+          consent_confirmed?: boolean
+          created_at?: string
+          featured?: boolean
+          id?: string
+          kind?: string
+          published?: boolean
+          safeguarding_confirmed?: boolean
+          sort_order?: number
+          storage_path?: string
+          thumbnail_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gallery_items_album_id_fkey"
+            columns: ["album_id"]
+            isOneToOne: false
+            referencedRelation: "gallery_albums"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
           created_at: string
@@ -1023,6 +1139,8 @@ export type Database = {
     }
     Functions: {
       event_registration_count: { Args: { _event_id: string }; Returns: number }
+      gallery_album_visible: { Args: { _id: string }; Returns: boolean }
+      gallery_set_featured: { Args: { _item_id: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
