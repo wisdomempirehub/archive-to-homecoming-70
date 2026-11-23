@@ -34,6 +34,6 @@
 - [ ] Verify publishing, scheduling, draft privacy and public read-back; remove temporary records.
 
 # Phase 11: Partnerships
-- [ ] Add administrator-only partner records and approved public listing.
-- [ ] Add partnership opportunities and private inquiries in Messages.
-- [ ] Verify publication permissions, inquiry delivery, and mobile layout.
+- [x] Add administrator-only partner records and approved public listing.
+- [x] Add partnership opportunities and private inquiries in Messages.
+- [x] Verify publication permissions, inquiry delivery, and mobile layout.
