@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { FileText, FolderKanban, HandHeart, Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Newspaper, Settings, ExternalLink, ShieldAlert, Users, BookOpen, LifeBuoy, CalendarDays, Handshake } from "lucide-react";
+import { FileText, FolderKanban, HandHeart, Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Newspaper, Settings, ExternalLink, ShieldAlert, Users, BookOpen, LifeBuoy, CalendarDays, Handshake, Images } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -30,6 +30,7 @@ const LINKS = [
   { to: "/admin/campaigns", label: "Campaigns", icon: Megaphone },
   { to: "/admin/events", label: "Events", icon: CalendarDays },
   { to: "/admin/partners", label: "Partnerships", icon: Handshake },
+  { to: "/admin/gallery", label: "Media gallery", icon: Images },
   { to: "/admin/donations", label: "Donations", icon: HandHeart },
   { to: "/admin/volunteers", label: "Volunteers", icon: HandHeart },
   { to: "/admin/assistance", label: "Assistance requests", icon: LifeBuoy },

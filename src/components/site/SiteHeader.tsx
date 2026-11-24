@@ -13,6 +13,7 @@ export const NAV = [
   { to: "/campaigns", label: "Campaigns" },
   { to: "/news", label: "News" },
   { to: "/events", label: "Events" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/partnerships", label: "Partnerships" },
   { to: "/get-involved", label: "Get involved" },
   { to: "/request-assistance", label: "Request help" },

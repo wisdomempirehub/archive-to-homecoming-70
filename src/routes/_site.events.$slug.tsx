@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/site/ui";
+import { LinkedGallery } from "@/components/site/GalleryGrid";
 
 export const Route = createFileRoute("/_site/events/$slug")({
   head: () => ({
@@ -48,6 +49,7 @@ function EventPage() {
             <p className="flex gap-2"><MapPin className="h-5 w-5 text-emerald" />{[e.venue, e.district, e.country].filter(Boolean).join(", ")}</p>
           </div>
           <div className="mt-8 whitespace-pre-line leading-relaxed text-foreground">{e.description}</div>
+          <LinkedGallery eventId={e.id} />
           {(e.organizer_name || e.organizer_email || e.organizer_phone) && (
             <div className="mt-10 rounded-2xl bg-soft p-6">
               <h2 className="font-bold text-navy">Organiser contact</h2>
