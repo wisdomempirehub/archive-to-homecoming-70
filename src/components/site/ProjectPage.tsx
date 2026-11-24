@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarDays, Copy, Download, ExternalLink, MapPin, Share2, 
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { ProjectDocumentLink } from './ProjectDocumentLink';
+import { LinkedGallery } from './GalleryGrid';
 import { projectDetailQuery, safeProjectLinks } from '@/lib/projects';
 import { collectionItems, lines } from '@/lib/programmes';
 import { statusLabel } from '@/lib/site';
@@ -29,6 +30,7 @@ export function ProjectPage({ slug }: { slug: string }) {
       {!!lines(p.objectives).length && <section><h2 className="text-2xl font-bold text-navy">Objectives</h2><ul className="mt-5 list-disc space-y-3 pl-5 text-muted-foreground">{lines(p.objectives).map((line,i) => <li key={i}>{line}</li>)}</ul></section>}
       {!!updates.length && <section><h2 className="text-2xl font-bold text-navy">Progress updates</h2><ol className="mt-6 space-y-8 border-l-2 border-emerald pl-6">{updates.map((u,i) => <li key={i}>{u['date'] && <time className="text-sm font-semibold text-emerald" dateTime={u['date']}>{/^\d{4}-\d{2}-\d{2}$/.test(u['date']) ? date(u['date']) : u['date']}</time>}<h3 className="mt-2 text-lg font-bold text-navy">{u['title']}</h3><p className="mt-2 whitespace-pre-line break-words text-muted-foreground">{u['body']}</p></li>)}</ol></section>}
       {!!gallery.length && <section><h2 className="text-2xl font-bold text-navy">Project gallery</h2><div className="mt-6 grid gap-5 sm:grid-cols-2">{gallery.map((item,i) => <figure key={i}><a href={item['url']} target="_blank" rel="noopener noreferrer"><img src={item['url']} alt={item['caption'] || p.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" /></a>{item['caption'] && <figcaption className="mt-2 text-sm text-muted-foreground">{item['caption']}</figcaption>}</figure>)}</div></section>}
+      <LinkedGallery projectId={p.id} />
       {!!documents.length && <section><h2 className="text-2xl font-bold text-navy">Supporting documents</h2><ul className="mt-5 divide-y">{documents.map((d,i) => <li className="py-4" key={i}><ProjectDocumentLink slug={p.slug} url={d['url'] ?? ''} label={d['label'] ?? ''} /></li>)}</ul></section>}
       {!!campaigns.length && <section><h2 className="text-2xl font-bold text-navy">Related campaigns</h2><ul className="mt-5 space-y-4">{campaigns.map((c,i) => <li key={i}><a href={c['url']} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-emerald">{c['label']}<ExternalLink className="h-4 w-4" /></a></li>)}</ul></section>}
     </div><aside className="space-y-8 lg:sticky lg:top-28 lg:h-fit">
