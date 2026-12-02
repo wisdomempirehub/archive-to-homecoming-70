@@ -36,6 +36,13 @@
       "when": 1795415949866,
       "tag": "0004_media_gallery",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796203956500,
+      "tag": "0005_contact_details_and_message_limits",
+      "breakpoints": true
     }
   ]
 }

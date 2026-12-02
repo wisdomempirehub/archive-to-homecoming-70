@@ -42,3 +42,5 @@
 - [ ] Add private albums/media storage with consent and safeguarding publication checks.
 - [ ] Add photo/video browsing, albums, project/event galleries and administrator media management.
 - [ ] Verify uploads, consent gates, visibility, deletion, and desktop/mobile presentation.
+- [x] Phase 13: Contact page (district, WhatsApp, socials, logo, verified-location map, spam trap, rate limit)
+- [x] Phase 14: Admin dashboard — staff access management added

@@ -19,11 +19,14 @@ export function MessageForm({ kind, cta = "Send message", messageLabel = "Messag
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [startedAt] = useState(() => Date.now());
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    // Spam trap: bots fill the hidden field or submit instantly. Pretend success.
+    if (raw["website"] || Date.now() - startedAt < 3000) { form.reset(); setSent(true); return; }
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
@@ -38,6 +41,7 @@ export function MessageForm({ kind, cta = "Send message", messageLabel = "Messag
       kind, name: d.name, email: d.email, phone: d.phone || null, subject: d.subject || null, message: d.message,
     });
     setBusy(false);
+    if (error?.message.includes("rate_limited")) { toast.error("You've sent several messages recently. Please wait an hour before sending another."); return; }
     if (error) { toast.error("Sorry, your message could not be sent. Please try again."); return; }
     form.reset();
     setSent(true);
@@ -63,6 +67,9 @@ export function MessageForm({ kind, cta = "Send message", messageLabel = "Messag
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5">
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Full name", <Input id={`${kind}-name`} name="name" autoComplete="name" required maxLength={120} />)}
         {field("email", "Email", <Input id={`${kind}-email`} name="email" type="email" autoComplete="email" required maxLength={255} />)}
