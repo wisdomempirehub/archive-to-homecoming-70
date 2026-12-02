@@ -38,6 +38,7 @@ const LINKS = [
   { to: "/admin/about", label: "About the foundation", icon: BookOpen },
   { to: "/admin/team", label: "Leadership", icon: Users },
   { to: "/admin/settings", label: "Site settings", icon: Settings },
+  { to: "/admin/staff", label: "Staff access", icon: ShieldAlert },
 ] as const;
 
 function AdminLayout() {

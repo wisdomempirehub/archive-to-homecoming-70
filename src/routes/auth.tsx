@@ -85,7 +85,7 @@ function AuthPage() {
           <h2 className="mt-4 text-center text-2xl font-bold text-navy">
             {mode === "in" ? "Staff sign in" : mode === "up" ? "Create staff account" : "Reset password"}
           </h2>
-          {mode === "up" && <p className="mt-2 text-center text-sm text-muted-foreground">New accounts need approval from an administrator. The very first account becomes the administrator.</p>}
+          {mode === "up" && <p className="mt-2 text-center text-sm text-muted-foreground">New accounts need approval from an administrator. </p>}
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="email" required /></div>
             {mode !== "reset" && (

@@ -857,7 +857,9 @@ export type Database = {
           abbreviation: string
           about_intro: string | null
           address: string | null
+          address_verified: boolean
           country: string
+          district: string | null
           domain: string | null
           donate_instructions: string | null
           donate_intro: string | null
@@ -874,6 +876,8 @@ export type Database = {
           legal_status: string
           linkedin_url: string | null
           logo_url: string | null
+          map_latitude: number | null
+          map_longitude: number | null
           mission: string | null
           motto: string
           og_image_url: string | null
@@ -884,6 +888,7 @@ export type Database = {
           values: string | null
           vision: string | null
           volunteer_intro: string | null
+          whatsapp: string | null
           x_url: string | null
           youtube_url: string | null
         }
@@ -892,7 +897,9 @@ export type Database = {
           abbreviation?: string
           about_intro?: string | null
           address?: string | null
+          address_verified?: boolean
           country?: string
+          district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
@@ -909,6 +916,8 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          map_latitude?: number | null
+          map_longitude?: number | null
           mission?: string | null
           motto?: string
           og_image_url?: string | null
@@ -919,6 +928,7 @@ export type Database = {
           values?: string | null
           vision?: string | null
           volunteer_intro?: string | null
+          whatsapp?: string | null
           x_url?: string | null
           youtube_url?: string | null
         }
@@ -926,7 +936,9 @@ export type Database = {
           abbreviation?: string
           about_intro?: string | null
           address?: string | null
+          address_verified?: boolean
           country?: string
+          district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
@@ -943,6 +955,8 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          map_latitude?: number | null
+          map_longitude?: number | null
           mission?: string | null
           motto?: string
           og_image_url?: string | null
@@ -953,6 +967,7 @@ export type Database = {
           values?: string | null
           vision?: string | null
           volunteer_intro?: string | null
+          whatsapp?: string | null
           x_url?: string | null
           youtube_url?: string | null
         }

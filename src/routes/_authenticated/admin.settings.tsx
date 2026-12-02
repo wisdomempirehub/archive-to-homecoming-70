@@ -27,6 +27,7 @@ const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea
   ]},
   { title: "Contact & social", fields: [
     { k: "email", label: "Email" }, { k: "phone", label: "Phone" }, { k: "address", label: "Address", type: "textarea" },
+    { k: "district", label: "District" }, { k: "whatsapp", label: "WhatsApp number", hint: "International format, e.g. +256 7XX XXX XXX. Leave empty to hide." },
     { k: "facebook_url", label: "Facebook URL" }, { k: "x_url", label: "X (Twitter) URL" }, { k: "instagram_url", label: "Instagram URL" },
     { k: "linkedin_url", label: "LinkedIn URL" }, { k: "youtube_url", label: "YouTube URL" },
   ]},
@@ -99,6 +100,19 @@ function SettingsPage() {
             </div>
           </section>
         ))}
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="mb-1 text-lg font-bold text-navy">Contact page map</h2>
+          <p className="mb-5 text-sm text-muted-foreground">The map shows only when the location is confirmed and both coordinates are filled in.</p>
+          <div className="grid gap-5 md:grid-cols-2">
+            {(["map_latitude", "map_longitude"] as const).map((k) => (
+              <div key={k} className="space-y-1.5">
+                <Label htmlFor={`s-${k}`}>{k === "map_latitude" ? "Latitude" : "Longitude"}</Label>
+                <Input id={`s-${k}`} type="number" step="any" value={form[k] ?? ""} onChange={(e) => setForm((s) => ({ ...s, [k]: e.target.value === "" ? null : Number(e.target.value) }))} />
+              </div>
+            ))}
+            <label className="flex items-center gap-2 text-sm md:col-span-2"><input type="checkbox" checked={!!form.address_verified} onChange={(e) => setForm((s) => ({ ...s, address_verified: e.target.checked }))} />This is the foundation's confirmed office location</label>
+          </div>
+        </section>
       </fieldset>
     </form>
   );
