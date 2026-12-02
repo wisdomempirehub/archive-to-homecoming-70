@@ -19,7 +19,7 @@ function publicClient() {
 
 function browserUrl(url: string) {
   const serverOrigin = process.env['SUPABASE_URL'];
-  const browserOrigin = import.meta.env.VITE_SUPABASE_URL;
+  const browserOrigin = import.meta.env['VITE_SUPABASE_URL'] as string | undefined;
   return serverOrigin && browserOrigin && url.startsWith(serverOrigin) ? url.replace(serverOrigin, browserOrigin) : url;
 }
 
