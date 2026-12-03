@@ -43,6 +43,13 @@
       "when": 1796203956500,
       "tag": "0005_contact_details_and_message_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796282277719,
+      "tag": "0006_complete_administration",
+      "breakpoints": true
     }
   ]
 }
