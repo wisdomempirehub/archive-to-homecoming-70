@@ -51,6 +51,43 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_invitations: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string
+          revoked: boolean
+          roles: string[]
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by: string
+          revoked?: boolean
+          roles: string[]
+          token_hash: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string
+          revoked?: boolean
+          roles?: string[]
+          token_hash?: string
+        }
+        Relationships: []
+      }
       assistance_requests: {
         Row: {
           archived: boolean
@@ -115,6 +152,37 @@ export type Database = {
           requester_type?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          module: string
+          record_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          module: string
+          record_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          module?: string
+          record_id?: string | null
         }
         Relationships: []
       }
@@ -193,6 +261,77 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      cms_pages: {
+        Row: {
+          draft: NonNullable<Json>
+          id: string
+          live: Json | null
+          module: string
+          page_key: string
+          published: boolean
+          seo_description: string
+          seo_title: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          draft?: NonNullable<Json>
+          id?: string
+          live?: Json | null
+          module?: string
+          page_key: string
+          published?: boolean
+          seo_description?: string
+          seo_title?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          draft?: NonNullable<Json>
+          id?: string
+          live?: Json | null
+          module?: string
+          page_key?: string
+          published?: boolean
+          seo_description?: string
+          seo_title?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      content_revisions: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          module: string
+          record_id: string
+          snapshot: NonNullable<Json>
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          module: string
+          record_id: string
+          snapshot: NonNullable<Json>
+          table_name: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          module?: string
+          record_id?: string
+          snapshot?: NonNullable<Json>
+          table_name?: string
+        }
+        Relationships: []
       }
       donations: {
         Row: {
@@ -546,6 +685,31 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_subscribers: {
+        Row: {
+          active: boolean
+          consent: boolean
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          consent?: boolean
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          active?: boolean
+          consent?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       partners: {
         Row: {
           body: string
@@ -858,15 +1022,19 @@ export type Database = {
           about_intro: string | null
           address: string | null
           address_verified: boolean
+          brand_palette: string
+          copyright_text: string
           country: string
           district: string | null
           domain: string | null
           donate_instructions: string | null
           donate_intro: string | null
+          donation_enabled: boolean
           email: string | null
           facebook_url: string | null
           favicon_url: string | null
           footer_logo_url: string | null
+          footer_text: string
           header_logo_url: string | null
           hero_image_url: string | null
           hero_subtitle: string
@@ -876,14 +1044,20 @@ export type Database = {
           legal_status: string
           linkedin_url: string | null
           logo_url: string | null
+          maintenance_message: string
+          maintenance_mode: boolean
           map_latitude: number | null
           map_longitude: number | null
           mission: string | null
           motto: string
+          newsletter_enabled: boolean
+          newsletter_intro: string
           og_image_url: string | null
           org_name: string
           phone: string | null
           registration_number: string | null
+          seo_description: string
+          seo_title: string
           updated_at: string
           values: string | null
           vision: string | null
@@ -898,15 +1072,19 @@ export type Database = {
           about_intro?: string | null
           address?: string | null
           address_verified?: boolean
+          brand_palette?: string
+          copyright_text?: string
           country?: string
           district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
+          donation_enabled?: boolean
           email?: string | null
           facebook_url?: string | null
           favicon_url?: string | null
           footer_logo_url?: string | null
+          footer_text?: string
           header_logo_url?: string | null
           hero_image_url?: string | null
           hero_subtitle?: string
@@ -916,14 +1094,20 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          maintenance_message?: string
+          maintenance_mode?: boolean
           map_latitude?: number | null
           map_longitude?: number | null
           mission?: string | null
           motto?: string
+          newsletter_enabled?: boolean
+          newsletter_intro?: string
           og_image_url?: string | null
           org_name?: string
           phone?: string | null
           registration_number?: string | null
+          seo_description?: string
+          seo_title?: string
           updated_at?: string
           values?: string | null
           vision?: string | null
@@ -937,15 +1121,19 @@ export type Database = {
           about_intro?: string | null
           address?: string | null
           address_verified?: boolean
+          brand_palette?: string
+          copyright_text?: string
           country?: string
           district?: string | null
           domain?: string | null
           donate_instructions?: string | null
           donate_intro?: string | null
+          donation_enabled?: boolean
           email?: string | null
           facebook_url?: string | null
           favicon_url?: string | null
           footer_logo_url?: string | null
+          footer_text?: string
           header_logo_url?: string | null
           hero_image_url?: string | null
           hero_subtitle?: string
@@ -955,14 +1143,20 @@ export type Database = {
           legal_status?: string
           linkedin_url?: string | null
           logo_url?: string | null
+          maintenance_message?: string
+          maintenance_mode?: boolean
           map_latitude?: number | null
           map_longitude?: number | null
           mission?: string | null
           motto?: string
+          newsletter_enabled?: boolean
+          newsletter_intro?: string
           og_image_url?: string | null
           org_name?: string
           phone?: string | null
           registration_number?: string | null
+          seo_description?: string
+          seo_title?: string
           updated_at?: string
           values?: string | null
           vision?: string | null
@@ -1172,8 +1366,46 @@ export type Database = {
           },
         ]
       }
+      public_site_pages: {
+        Row: {
+          live: Json | null
+          page_key: string | null
+          seo_description: string | null
+          seo_title: string | null
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          live?: Json | null
+          page_key?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          title?: string | null
+        }
+        Update: {
+          live?: Json | null
+          page_key?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          title?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      accept_admin_invitation: { Args: { _hash: string }; Returns: undefined }
+      can_manage: {
+        Args: { _module: string; _user_id: string }
+        Returns: boolean
+      }
+      change_admin_role: {
+        Args: { _grant: boolean; _role: string; _user_id: string }
+        Returns: undefined
+      }
+      create_admin_invitation: {
+        Args: { _email: string; _hash: string; _roles: string[] }
+        Returns: string
+      }
       event_registration_count: { Args: { _event_id: string }; Returns: number }
       gallery_album_visible: { Args: { _id: string }; Returns: boolean }
       gallery_set_featured: { Args: { _item_id: string }; Returns: undefined }
@@ -1185,9 +1417,21 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      record_admin_access: {
+        Args: { _module: string; _record_id?: string }
+        Returns: undefined
+      }
+      revoke_admin_invitation: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {
-      app_role: "admin" | "editor"
+      app_role:
+        | "admin"
+        | "editor"
+        | "content_manager"
+        | "programme_manager"
+        | "finance_officer"
+        | "volunteer_coordinator"
+        | "case_officer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1315,7 +1559,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "editor"],
+      app_role: [
+        "admin",
+        "editor",
+        "content_manager",
+        "programme_manager",
+        "finance_officer",
+        "volunteer_coordinator",
+        "case_officer",
+      ],
     },
   },
 } as const

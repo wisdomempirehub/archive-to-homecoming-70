@@ -44,3 +44,12 @@
 - [ ] Verify uploads, consent gates, visibility, deletion, and desktop/mobile presentation.
 - [x] Phase 13: Contact page (district, WhatsApp, socials, logo, verified-location map, spam trap, rate limit)
 - [x] Phase 14: Admin dashboard — staff access management added
+
+# Phase 14: Complete administration upgrade
+- [ ] Real-data overview, charts, activity, notifications, date filters and exports.
+- [ ] Section-based homepage builder with draft/live preview and publication controls.
+- [ ] Reusable page publishing, revision restoration, impact and publications management.
+- [ ] Navigation, footer, SEO, newsletter and expanded website settings.
+- [ ] Least-privilege multi-role permissions on routes, records, storage and server functions.
+- [ ] Secure invitations, multifactor authentication and immutable audit history.
+- [ ] Verify authorized flows, denied access, public read-back and phone layout.
