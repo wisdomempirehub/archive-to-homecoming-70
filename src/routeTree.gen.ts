@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as SiteRouteImport } from './routes/_site'
+import { Route as AccessDeniedRouteImport } from './routes/access-denied'
+import { Route as AdminInviteRouteImport } from './routes/admin-invite'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -24,15 +26,26 @@ import { Route as SiteRequestAssistanceRouteImport } from './routes/_site.reques
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAboutRouteImport } from './routes/_authenticated/admin.about'
 import { Route as AuthenticatedAdminAssistanceRouteImport } from './routes/_authenticated/admin.assistance'
+import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin.campaigns'
 import { Route as AuthenticatedAdminDonationsRouteImport } from './routes/_authenticated/admin.donations'
 import { Route as AuthenticatedAdminEventsRouteImport } from './routes/_authenticated/admin.events'
+import { Route as AuthenticatedAdminFooterRouteImport } from './routes/_authenticated/admin.footer'
 import { Route as AuthenticatedAdminGalleryRouteImport } from './routes/_authenticated/admin.gallery'
+import { Route as AuthenticatedAdminHomepageRouteImport } from './routes/_authenticated/admin.homepage'
+import { Route as AuthenticatedAdminImpactRouteImport } from './routes/_authenticated/admin.impact'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminNavigationRouteImport } from './routes/_authenticated/admin.navigation'
+import { Route as AuthenticatedAdminNewsletterRouteImport } from './routes/_authenticated/admin.newsletter'
+import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin.notifications'
+import { Route as AuthenticatedAdminPagesRouteImport } from './routes/_authenticated/admin.pages'
 import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin.partners'
 import { Route as AuthenticatedAdminPostsRouteImport } from './routes/_authenticated/admin.posts'
 import { Route as AuthenticatedAdminProgramsRouteImport } from './routes/_authenticated/admin.programs'
 import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated/admin.projects'
+import { Route as AuthenticatedAdminPublicationsRouteImport } from './routes/_authenticated/admin.publications'
+import { Route as AuthenticatedAdminSecurityRouteImport } from './routes/_authenticated/admin.security'
+import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminStaffRouteImport } from './routes/_authenticated/admin.staff'
 import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authenticated/admin.team'
@@ -45,6 +58,7 @@ import { Route as SiteGalleryIndexRouteImport } from './routes/_site.gallery.ind
 import { Route as SiteGallerySlugRouteImport } from './routes/_site.gallery.$slug'
 import { Route as SiteNewsIndexRouteImport } from './routes/_site.news.index'
 import { Route as SiteNewsSlugRouteImport } from './routes/_site.news.$slug'
+import { Route as SitePagesSlugRouteImport } from './routes/_site.pages.$slug'
 import { Route as SiteProgramsIndexRouteImport } from './routes/_site.programs.index'
 import { Route as SiteProgramsSlugRouteImport } from './routes/_site.programs.$slug'
 import { Route as SiteProjectsIndexRouteImport } from './routes/_site.projects.index'
@@ -56,6 +70,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 } as any)
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessDeniedRoute = AccessDeniedRouteImport.update({
+  id: '/access-denied',
+  path: '/access-denied',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInviteRoute = AdminInviteRouteImport.update({
+  id: '/admin-invite',
+  path: '/admin-invite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -124,6 +148,11 @@ const AuthenticatedAdminAssistanceRoute =
     path: '/assistance',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminCampaignsRoute =
   AuthenticatedAdminCampaignsRouteImport.update({
     id: '/campaigns',
@@ -142,10 +171,28 @@ const AuthenticatedAdminEventsRoute =
     path: '/events',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminFooterRoute =
+  AuthenticatedAdminFooterRouteImport.update({
+    id: '/footer',
+    path: '/footer',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminGalleryRoute =
   AuthenticatedAdminGalleryRouteImport.update({
     id: '/gallery',
     path: '/gallery',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminHomepageRoute =
+  AuthenticatedAdminHomepageRouteImport.update({
+    id: '/homepage',
+    path: '/homepage',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminImpactRoute =
+  AuthenticatedAdminImpactRouteImport.update({
+    id: '/impact',
+    path: '/impact',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminMessagesRoute =
@@ -154,6 +201,29 @@ const AuthenticatedAdminMessagesRoute =
     path: '/messages',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminNavigationRoute =
+  AuthenticatedAdminNavigationRouteImport.update({
+    id: '/navigation',
+    path: '/navigation',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNewsletterRoute =
+  AuthenticatedAdminNewsletterRouteImport.update({
+    id: '/newsletter',
+    path: '/newsletter',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNotificationsRoute =
+  AuthenticatedAdminNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPagesRoute = AuthenticatedAdminPagesRouteImport.update({
+  id: '/pages',
+  path: '/pages',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminPartnersRoute =
   AuthenticatedAdminPartnersRouteImport.update({
     id: '/partners',
@@ -177,6 +247,23 @@ const AuthenticatedAdminProjectsRoute =
     path: '/projects',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPublicationsRoute =
+  AuthenticatedAdminPublicationsRouteImport.update({
+    id: '/publications',
+    path: '/publications',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSecurityRoute =
+  AuthenticatedAdminSecurityRouteImport.update({
+    id: '/security',
+    path: '/security',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminSettingsRoute =
   AuthenticatedAdminSettingsRouteImport.update({
     id: '/settings',
@@ -239,6 +326,11 @@ const SiteNewsSlugRoute = SiteNewsSlugRouteImport.update({
   path: '/news/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePagesSlugRoute = SitePagesSlugRouteImport.update({
+  id: '/pages/$slug',
+  path: '/pages/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteProgramsIndexRoute = SiteProgramsIndexRouteImport.update({
   id: '/programs/',
   path: '/programs/',
@@ -262,6 +354,8 @@ const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
+  '/access-denied': typeof AccessDeniedRoute
+  '/admin-invite': typeof AdminInviteRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -273,15 +367,26 @@ export interface FileRoutesByFullPath {
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/admin/gallery': typeof AuthenticatedAdminGalleryRoute
+  '/admin/homepage': typeof AuthenticatedAdminHomepageRoute
+  '/admin/impact': typeof AuthenticatedAdminImpactRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/navigation': typeof AuthenticatedAdminNavigationRoute
+  '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
+  '/admin/security': typeof AuthenticatedAdminSecurityRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/staff': typeof AuthenticatedAdminStaffRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
@@ -290,6 +395,7 @@ export interface FileRoutesByFullPath {
   '/events/$slug': typeof SiteEventsSlugRoute
   '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
+  '/pages/$slug': typeof SitePagesSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -302,6 +408,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
+  '/access-denied': typeof AccessDeniedRoute
+  '/admin-invite': typeof AdminInviteRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/about': typeof SiteAboutRoute
@@ -312,15 +420,26 @@ export interface FileRoutesByTo {
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/admin/gallery': typeof AuthenticatedAdminGalleryRoute
+  '/admin/homepage': typeof AuthenticatedAdminHomepageRoute
+  '/admin/impact': typeof AuthenticatedAdminImpactRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/navigation': typeof AuthenticatedAdminNavigationRoute
+  '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/admin/publications': typeof AuthenticatedAdminPublicationsRoute
+  '/admin/security': typeof AuthenticatedAdminSecurityRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/staff': typeof AuthenticatedAdminStaffRoute
   '/admin/team': typeof AuthenticatedAdminTeamRoute
@@ -329,6 +448,7 @@ export interface FileRoutesByTo {
   '/events/$slug': typeof SiteEventsSlugRoute
   '/gallery/$slug': typeof SiteGallerySlugRoute
   '/news/$slug': typeof SiteNewsSlugRoute
+  '/pages/$slug': typeof SitePagesSlugRoute
   '/programs/$slug': typeof SiteProgramsSlugRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -343,6 +463,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_site': typeof SiteRouteWithChildren
+  '/access-denied': typeof AccessDeniedRoute
+  '/admin-invite': typeof AdminInviteRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -355,15 +477,26 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/_authenticated/admin/about': typeof AuthenticatedAdminAboutRoute
   '/_authenticated/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
+  '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/_authenticated/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/_authenticated/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/_authenticated/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/_authenticated/admin/gallery': typeof AuthenticatedAdminGalleryRoute
+  '/_authenticated/admin/homepage': typeof AuthenticatedAdminHomepageRoute
+  '/_authenticated/admin/impact': typeof AuthenticatedAdminImpactRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/navigation': typeof AuthenticatedAdminNavigationRoute
+  '/_authenticated/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/_authenticated/admin/pages': typeof AuthenticatedAdminPagesRoute
   '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/_authenticated/admin/posts': typeof AuthenticatedAdminPostsRoute
   '/_authenticated/admin/programs': typeof AuthenticatedAdminProgramsRoute
   '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRoute
+  '/_authenticated/admin/publications': typeof AuthenticatedAdminPublicationsRoute
+  '/_authenticated/admin/security': typeof AuthenticatedAdminSecurityRoute
+  '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/staff': typeof AuthenticatedAdminStaffRoute
   '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
@@ -372,6 +505,7 @@ export interface FileRoutesById {
   '/_site/events/$slug': typeof SiteEventsSlugRoute
   '/_site/gallery/$slug': typeof SiteGallerySlugRoute
   '/_site/news/$slug': typeof SiteNewsSlugRoute
+  '/_site/pages/$slug': typeof SitePagesSlugRoute
   '/_site/programs/$slug': typeof SiteProgramsSlugRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -386,6 +520,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/access-denied'
+    | '/admin-invite'
     | '/auth'
     | '/reset-password'
     | '/admin'
@@ -397,15 +533,26 @@ export interface FileRouteTypes {
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
+    | '/admin/audit'
     | '/admin/campaigns'
     | '/admin/donations'
     | '/admin/events'
+    | '/admin/footer'
     | '/admin/gallery'
+    | '/admin/homepage'
+    | '/admin/impact'
     | '/admin/messages'
+    | '/admin/navigation'
+    | '/admin/newsletter'
+    | '/admin/notifications'
+    | '/admin/pages'
     | '/admin/partners'
     | '/admin/posts'
     | '/admin/programs'
     | '/admin/projects'
+    | '/admin/publications'
+    | '/admin/security'
+    | '/admin/seo'
     | '/admin/settings'
     | '/admin/staff'
     | '/admin/team'
@@ -414,6 +561,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/gallery/$slug'
     | '/news/$slug'
+    | '/pages/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin/'
@@ -426,6 +574,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/access-denied'
+    | '/admin-invite'
     | '/auth'
     | '/reset-password'
     | '/about'
@@ -436,15 +586,26 @@ export interface FileRouteTypes {
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
+    | '/admin/audit'
     | '/admin/campaigns'
     | '/admin/donations'
     | '/admin/events'
+    | '/admin/footer'
     | '/admin/gallery'
+    | '/admin/homepage'
+    | '/admin/impact'
     | '/admin/messages'
+    | '/admin/navigation'
+    | '/admin/newsletter'
+    | '/admin/notifications'
+    | '/admin/pages'
     | '/admin/partners'
     | '/admin/posts'
     | '/admin/programs'
     | '/admin/projects'
+    | '/admin/publications'
+    | '/admin/security'
+    | '/admin/seo'
     | '/admin/settings'
     | '/admin/staff'
     | '/admin/team'
@@ -453,6 +614,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/gallery/$slug'
     | '/news/$slug'
+    | '/pages/$slug'
     | '/programs/$slug'
     | '/projects/$slug'
     | '/admin'
@@ -466,6 +628,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/_site'
+    | '/access-denied'
+    | '/admin-invite'
     | '/auth'
     | '/reset-password'
     | '/_authenticated/admin'
@@ -478,15 +642,26 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/_authenticated/admin/about'
     | '/_authenticated/admin/assistance'
+    | '/_authenticated/admin/audit'
     | '/_authenticated/admin/campaigns'
     | '/_authenticated/admin/donations'
     | '/_authenticated/admin/events'
+    | '/_authenticated/admin/footer'
     | '/_authenticated/admin/gallery'
+    | '/_authenticated/admin/homepage'
+    | '/_authenticated/admin/impact'
     | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/navigation'
+    | '/_authenticated/admin/newsletter'
+    | '/_authenticated/admin/notifications'
+    | '/_authenticated/admin/pages'
     | '/_authenticated/admin/partners'
     | '/_authenticated/admin/posts'
     | '/_authenticated/admin/programs'
     | '/_authenticated/admin/projects'
+    | '/_authenticated/admin/publications'
+    | '/_authenticated/admin/security'
+    | '/_authenticated/admin/seo'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/staff'
     | '/_authenticated/admin/team'
@@ -495,6 +670,7 @@ export interface FileRouteTypes {
     | '/_site/events/$slug'
     | '/_site/gallery/$slug'
     | '/_site/news/$slug'
+    | '/_site/pages/$slug'
     | '/_site/programs/$slug'
     | '/_site/projects/$slug'
     | '/_authenticated/admin/'
@@ -509,6 +685,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SiteRoute: typeof SiteRouteWithChildren
+  AccessDeniedRoute: typeof AccessDeniedRoute
+  AdminInviteRoute: typeof AdminInviteRoute
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
@@ -527,6 +705,20 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/access-denied': {
+      id: '/access-denied'
+      path: '/access-denied'
+      fullPath: '/access-denied'
+      preLoaderRoute: typeof AccessDeniedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-invite': {
+      id: '/admin-invite'
+      path: '/admin-invite'
+      fullPath: '/admin-invite'
+      preLoaderRoute: typeof AdminInviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -620,6 +812,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAssistanceRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/audit': {
+      id: '/_authenticated/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/campaigns': {
       id: '/_authenticated/admin/campaigns'
       path: '/campaigns'
@@ -641,6 +840,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminEventsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/footer': {
+      id: '/_authenticated/admin/footer'
+      path: '/footer'
+      fullPath: '/admin/footer'
+      preLoaderRoute: typeof AuthenticatedAdminFooterRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/gallery': {
       id: '/_authenticated/admin/gallery'
       path: '/gallery'
@@ -648,11 +854,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminGalleryRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/homepage': {
+      id: '/_authenticated/admin/homepage'
+      path: '/homepage'
+      fullPath: '/admin/homepage'
+      preLoaderRoute: typeof AuthenticatedAdminHomepageRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/impact': {
+      id: '/_authenticated/admin/impact'
+      path: '/impact'
+      fullPath: '/admin/impact'
+      preLoaderRoute: typeof AuthenticatedAdminImpactRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/messages': {
       id: '/_authenticated/admin/messages'
       path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/navigation': {
+      id: '/_authenticated/admin/navigation'
+      path: '/navigation'
+      fullPath: '/admin/navigation'
+      preLoaderRoute: typeof AuthenticatedAdminNavigationRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/newsletter': {
+      id: '/_authenticated/admin/newsletter'
+      path: '/newsletter'
+      fullPath: '/admin/newsletter'
+      preLoaderRoute: typeof AuthenticatedAdminNewsletterRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/notifications': {
+      id: '/_authenticated/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pages': {
+      id: '/_authenticated/admin/pages'
+      path: '/pages'
+      fullPath: '/admin/pages'
+      preLoaderRoute: typeof AuthenticatedAdminPagesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/partners': {
@@ -681,6 +929,27 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/admin/projects'
       preLoaderRoute: typeof AuthenticatedAdminProjectsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/publications': {
+      id: '/_authenticated/admin/publications'
+      path: '/publications'
+      fullPath: '/admin/publications'
+      preLoaderRoute: typeof AuthenticatedAdminPublicationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/security': {
+      id: '/_authenticated/admin/security'
+      path: '/security'
+      fullPath: '/admin/security'
+      preLoaderRoute: typeof AuthenticatedAdminSecurityRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/seo': {
+      id: '/_authenticated/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/settings': {
@@ -767,6 +1036,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteNewsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/pages/$slug': {
+      id: '/_site/pages/$slug'
+      path: '/pages/$slug'
+      fullPath: '/pages/$slug'
+      preLoaderRoute: typeof SitePagesSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/programs/': {
       id: '/_site/programs/'
       path: '/programs'
@@ -801,15 +1077,26 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAboutRoute: typeof AuthenticatedAdminAboutRoute
   AuthenticatedAdminAssistanceRoute: typeof AuthenticatedAdminAssistanceRoute
+  AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
   AuthenticatedAdminDonationsRoute: typeof AuthenticatedAdminDonationsRoute
   AuthenticatedAdminEventsRoute: typeof AuthenticatedAdminEventsRoute
+  AuthenticatedAdminFooterRoute: typeof AuthenticatedAdminFooterRoute
   AuthenticatedAdminGalleryRoute: typeof AuthenticatedAdminGalleryRoute
+  AuthenticatedAdminHomepageRoute: typeof AuthenticatedAdminHomepageRoute
+  AuthenticatedAdminImpactRoute: typeof AuthenticatedAdminImpactRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminNavigationRoute: typeof AuthenticatedAdminNavigationRoute
+  AuthenticatedAdminNewsletterRoute: typeof AuthenticatedAdminNewsletterRoute
+  AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
+  AuthenticatedAdminPagesRoute: typeof AuthenticatedAdminPagesRoute
   AuthenticatedAdminPartnersRoute: typeof AuthenticatedAdminPartnersRoute
   AuthenticatedAdminPostsRoute: typeof AuthenticatedAdminPostsRoute
   AuthenticatedAdminProgramsRoute: typeof AuthenticatedAdminProgramsRoute
   AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRoute
+  AuthenticatedAdminPublicationsRoute: typeof AuthenticatedAdminPublicationsRoute
+  AuthenticatedAdminSecurityRoute: typeof AuthenticatedAdminSecurityRoute
+  AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminStaffRoute: typeof AuthenticatedAdminStaffRoute
   AuthenticatedAdminTeamRoute: typeof AuthenticatedAdminTeamRoute
@@ -820,15 +1107,26 @@ interface AuthenticatedAdminRouteChildren {
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAboutRoute: AuthenticatedAdminAboutRoute,
   AuthenticatedAdminAssistanceRoute: AuthenticatedAdminAssistanceRoute,
+  AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
   AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
   AuthenticatedAdminDonationsRoute: AuthenticatedAdminDonationsRoute,
   AuthenticatedAdminEventsRoute: AuthenticatedAdminEventsRoute,
+  AuthenticatedAdminFooterRoute: AuthenticatedAdminFooterRoute,
   AuthenticatedAdminGalleryRoute: AuthenticatedAdminGalleryRoute,
+  AuthenticatedAdminHomepageRoute: AuthenticatedAdminHomepageRoute,
+  AuthenticatedAdminImpactRoute: AuthenticatedAdminImpactRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminNavigationRoute: AuthenticatedAdminNavigationRoute,
+  AuthenticatedAdminNewsletterRoute: AuthenticatedAdminNewsletterRoute,
+  AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
+  AuthenticatedAdminPagesRoute: AuthenticatedAdminPagesRoute,
   AuthenticatedAdminPartnersRoute: AuthenticatedAdminPartnersRoute,
   AuthenticatedAdminPostsRoute: AuthenticatedAdminPostsRoute,
   AuthenticatedAdminProgramsRoute: AuthenticatedAdminProgramsRoute,
   AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRoute,
+  AuthenticatedAdminPublicationsRoute: AuthenticatedAdminPublicationsRoute,
+  AuthenticatedAdminSecurityRoute: AuthenticatedAdminSecurityRoute,
+  AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminStaffRoute: AuthenticatedAdminStaffRoute,
   AuthenticatedAdminTeamRoute: AuthenticatedAdminTeamRoute,
@@ -862,6 +1160,7 @@ interface SiteRouteChildren {
   SiteEventsSlugRoute: typeof SiteEventsSlugRoute
   SiteGallerySlugRoute: typeof SiteGallerySlugRoute
   SiteNewsSlugRoute: typeof SiteNewsSlugRoute
+  SitePagesSlugRoute: typeof SitePagesSlugRoute
   SiteProgramsSlugRoute: typeof SiteProgramsSlugRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteCampaignsIndexRoute: typeof SiteCampaignsIndexRoute
@@ -884,6 +1183,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteEventsSlugRoute: SiteEventsSlugRoute,
   SiteGallerySlugRoute: SiteGallerySlugRoute,
   SiteNewsSlugRoute: SiteNewsSlugRoute,
+  SitePagesSlugRoute: SitePagesSlugRoute,
   SiteProgramsSlugRoute: SiteProgramsSlugRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteCampaignsIndexRoute: SiteCampaignsIndexRoute,
@@ -899,6 +1199,8 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SiteRoute: SiteRouteWithChildren,
+  AccessDeniedRoute: AccessDeniedRoute,
+  AdminInviteRoute: AdminInviteRoute,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }

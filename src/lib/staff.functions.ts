@@ -1,13 +1,24 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { assertAdmin, listStaff, setStaffRole } from "./staff.server";
+import { ADMIN_ROLES } from "./admin-permissions";
+
+const approvedRoles = ADMIN_ROLES.map(r => r.role);
 
 export const getStaff = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => { await assertAdmin(context.userId); return listStaff(); });
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc('can_manage', { _user_id: context.userId, _module: 'staff' });
+    if (error || !data) throw new Error('Super Admin authorization required.');
+    const { listStaff } = await import('./staff.server');
+    return listStaff();
+  });
 
 export const updateStaffRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ userId: z.string().uuid(), role: z.enum(["admin", "editor"]), grant: z.boolean() }).parse(d))
-  .handler(async ({ context, data }) => { await assertAdmin(context.userId); await setStaffRole(context.userId, data.userId, data.role, data.grant); return { ok: true }; });
+  .inputValidator((d) => z.object({ userId: z.string().uuid(), role: z.string().refine(r => approvedRoles.some(v => v === r) || r === 'editor'), grant: z.boolean() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const r = await context.supabase.rpc('change_admin_role', { _user_id: data.userId, _role: data.role, _grant: data.grant });
+    if (r.error) throw new Error(r.error.message);
+    return { ok: true };
+  });
