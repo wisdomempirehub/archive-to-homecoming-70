@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentManager } from "@/components/admin/ContentManager";
 import { useRoles } from "@/lib/roles";
+import { canManage } from '@/lib/admin-permissions';
 
 export const Route = createFileRoute("/_authenticated/admin/team")({
   head: () => ({ meta: [
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/team")({
 function TeamManager() {
   const roles = useRoles();
   if (roles.isLoading) return <p className="text-muted-foreground">Loading…</p>;
-  if (!roles.data?.roles.includes("admin")) return <p className="text-muted-foreground">Only administrators can manage leadership profiles.</p>;
+  if (!canManage(roles.data?.roles ?? [], 'team')) return <p className="text-muted-foreground">Access is not approved.</p>;
   return <ContentManager table="team_members" title="Our leadership" singular="team member" nameLabel="Full name" publicPath="/about" approvalRequired fields={[
     { name: "position", label: "Position", type: "text" },
     { name: "image_url", label: "Photograph", type: "image" },

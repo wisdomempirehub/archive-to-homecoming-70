@@ -14,7 +14,8 @@ import {NotificationsPanel} from './NotificationsPanel';
 export function DashboardOverview(){const me=useRoles();const [from,setFrom]=useState('');const [to,setTo]=useState('');const [currency,setCurrency]=useState('UGX');const roles=me.data?.roles??[];
 const q=useQuery({queryKey:['admin','overview',roles,from,to,currency],enabled:!!me.data,queryFn:async()=>{const start=from?`${from}T00:00:00+03:00`:null;const end=to?`${to}T23:59:59+03:00`:null;const permitted=(m:string)=>canManage(roles,m);
  const donations=permitted('donations')?await supabase.from('donations').select('amount,currency,created_at,status').eq('status','verified').eq('currency',currency):null;
- let campaigns=supabase.from('campaigns').select('id',{count:'exact',head:true}).eq('published',true).eq('status','active');
+ const today=new Date().toISOString().slice(0,10);
+ let campaigns=supabase.from('campaigns').select('id',{count:'exact',head:true}).eq('published',true).or(`start_date.is.null,start_date.lte.${today}`).or(`end_date.is.null,end_date.gte.${today}`);
  let projects=supabase.from('projects').select('id',{count:'exact',head:true}).eq('archived',false).eq('status','ongoing');
  let volunteers=supabase.from('volunteer_applications').select('id',{count:'exact',head:true});
  let cases=supabase.from('assistance_requests').select('id',{count:'exact',head:true}).in('status',['new','under_review']).eq('archived',false);
@@ -23,7 +24,7 @@ const q=useQuery({queryKey:['admin','overview',roles,from,to,currency],enabled:!
  let messages=supabase.from('messages').select('id',{count:'exact',head:true});
  if(start){campaigns=campaigns.gte('created_at',start);projects=projects.gte('created_at',start);volunteers=volunteers.gte('created_at',start);cases=cases.gte('created_at',start);events=events.gte('created_at',start);posts=posts.gte('created_at',start);messages=messages.gte('created_at',start);}
  if(end){campaigns=campaigns.lte('created_at',end);projects=projects.lte('created_at',end);volunteers=volunteers.lte('created_at',end);cases=cases.lte('created_at',end);events=events.lte('created_at',end);posts=posts.lte('created_at',end);messages=messages.lte('created_at',end);}
- const results=await Promise.all([permitted('campaigns')?campaigns:null,permitted('projects')?projects:null,permitted('volunteers')?volunteers:null,permitted('assistance')?cases:null,permitted('events')?events:null,permitted('posts')?posts:null,permitted('messages')?messages:null]);for(const r of [donations,...results])if(r?.error)throw r.error;
+ const results=await Promise.all([permitted('campaigns')?campaigns:null,permitted('projects')?projects:null,permitted('volunteers')?volunteers:null,permitted('assistance')?supabase.rpc('assistance_pending_count',{...(start?{_from:start}:{}),...(end?{_to:end}:{})}).then(r=>({count:Number(r.data),error:r.error})):null,permitted('events')?events:null,permitted('posts')?posts:null,permitted('messages')?messages:null]);for(const r of [donations,...results])if(r?.error)throw r.error;
  const ds=(donations?.data??[]).filter(d=>(!start||d.created_at>=new Date(start).toISOString())&&(!end||d.created_at<=new Date(end).toISOString()));
  const months=new Map<string,number>();for(const d of ds){const month=new Date(d.created_at).toLocaleDateString('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit'});months.set(month,(months.get(month)??0)+Number(d.amount));}
  return {values:[donations?ds.reduce((t,d)=>t+Number(d.amount),0):null,...results.map(r=>r?r.count??0:null)],chart:[...months.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([month,amount])=>({month,amount})),donationCount:ds.length};}});

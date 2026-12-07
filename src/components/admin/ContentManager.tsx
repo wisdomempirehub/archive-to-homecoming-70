@@ -18,6 +18,9 @@ import { collectionItems } from "@/lib/programmes";
 import { ProjectFinanceEditor } from "./ProjectFinanceEditor";
 import { validateFinance, validateProjectDates } from "@/lib/projects";
 import { partnerSchema } from "@/lib/partnerships";
+import { useRoles } from '@/lib/roles';
+import { canManage } from '@/lib/admin-permissions';
+import { RevisionHistory } from './RevisionHistory';
 
 export type Field =
   | { name: string; label: string; type: "text" | "textarea" | "longtext" | "number" | "image" | "date"; required?: boolean }
@@ -39,6 +42,10 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
   approvalRequired?: boolean;
 }) {
   const qc = useQueryClient();
+  const roles = useRoles();
+  const canFinance = canManage(roles.data?.roles ?? [], 'finances');
+  const [showVersions, setShowVersions] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const key = ["admin", table];
   const list = useQuery({
     queryKey: key,
@@ -69,8 +76,10 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
       }
       if (table === "projects") {
         validateProjectDates(payload.start_date, payload.end_date);
-        if (!finance) throw new Error("Wait for financial records to load before saving.");
-        validateFinance(finance);
+        if (canFinance) {
+          if (!finance) throw new Error("Wait for financial records to load before saving.");
+          validateFinance(finance);
+        }
         if (payload.archived) payload.published = false;
       }
       payload.slug = slugify(payload.slug || payload.title || "");
@@ -82,7 +91,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
         ? await supabase.from(table).update(payload as never).eq("id", payload.id).select("id").single()
         : await supabase.from(table).insert(payload as never).select("id").single();
       if (error) throw new Error(error.code === "23505" ? "That slug is already in use." : error.message);
-      if (table === "projects" && saved) {
+      if (table === "projects" && saved && canFinance) {
         setEditing(previous => previous ? { ...previous, id: saved.id } : previous);
         const result = await supabase.from("project_finances").upsert({ ...finance, project_id: saved.id });
         if (result.error) throw new Error(`Project saved, but financial records were not saved: ${result.error.message}. Please retry.`);
@@ -188,12 +197,16 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
                   )}
                 </div>
               ))}
-              {table === "projects" && <ProjectFinanceEditor id={editing.id} value={editing.finance} onChange={value => set("finance", value)} />}
+              {table === "projects" && canFinance && <ProjectFinanceEditor id={editing.id} value={editing.finance} onChange={value => set("finance", value)} />}
+              <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" onClick={() => setShowPreview(!showPreview)}>Preview</Button>{editing.id && <Button type="button" variant="outline" onClick={() => setShowVersions(!showVersions)}>Previous versions</Button>}</div>
+              {showPreview && <article className="border-y py-4"><h2 className="text-2xl font-bold">{editing.title}</h2>{editing.image_url && <img src={editing.image_url} alt="" className="mt-3 max-h-64 w-full object-cover" />}<p className="mt-3 whitespace-pre-line">{editing['body'] ?? editing['summary'] ?? ''}</p></article>}
+              {showVersions && editing.id && <RevisionHistory table={table} recordId={editing.id} onRestore={snapshot => setEditing(snapshot as Partial<Row>)} />}
               <div className="flex items-center gap-3 rounded-lg bg-soft p-3"><Switch id="f-pub" disabled={!!editing.archived} checked={!!editing.published} onCheckedChange={(v) => set("published", v)} /><Label htmlFor="f-pub">{editing.archived ? "Archived — restore before publishing" : approvalRequired ? "Administrator approved — publish on website" : "Published (visible on website)"}</Label></div>
             </form>
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>Cancel</Button>
+            <Button variant="outline" disabled={save.isPending} onClick={() => editing && save.mutate({ ...editing, published: false })}>Save draft</Button>
             <Button type="submit" form="cm-form" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</Button>
           </DialogFooter>
         </DialogContent>

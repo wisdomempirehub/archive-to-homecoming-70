@@ -8,6 +8,8 @@ import { ContentCard, CardGridSkeleton, EmptyState, SectionHeading } from "@/com
 import heroImg from "@/assets/hero.jpg";
 import communityImg from "@/assets/community.jpg";
 import youthImg from "@/assets/youth.jpg";
+import { pageQuery, documentFrom } from '@/lib/cms';
+import { ManagedSections } from '@/components/site/ManagedSections';
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -36,6 +38,9 @@ function Home() {
   const projects = useQuery(projectsQuery);
   const posts = useQuery(postsQuery);
   const s = settings.data;
+  const managed = useQuery(pageQuery('home'));
+
+  if (managed.data && documentFrom(managed.data.live).sections.length > 0) return <ManagedSections document={documentFrom(managed.data.live)} />;
 
   return (
     <>

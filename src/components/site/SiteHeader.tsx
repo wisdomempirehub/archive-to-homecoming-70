@@ -5,6 +5,8 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { settingsQuery, DEFAULT_LOGO } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { pageQuery } from '@/lib/cms';
+import { ConfiguredNavigation } from './ConfiguredNavigation';
 
 export const NAV = [
   { to: "/about", label: "About" },
@@ -22,6 +24,7 @@ export const NAV = [
 
 export function SiteHeader() {
   const { data: s } = useQuery(settingsQuery);
+  const navigation = useQuery(pageQuery('navigation'));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -53,7 +56,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 min-[1600px]:flex">
-          {NAV.map((n) => (
+          {navigation.data ? <ConfiguredNavigation /> : NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -83,7 +86,7 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background min-[1600px]:hidden">
           <div className="container-site flex flex-col py-3">
-            {NAV.map((n) => (
+            {navigation.data ? <ConfiguredNavigation mobile onNavigate={() => setOpen(false)} /> : NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-soft" activeProps={{ className: "text-navy bg-soft" }}>
                 {n.label}
               </Link>

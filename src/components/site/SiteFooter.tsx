@@ -3,10 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { settingsQuery, DEFAULT_LOGO } from "@/lib/site";
 import { NAV } from "./SiteHeader";
+import { pageQuery, documentFrom } from '@/lib/cms';
+import { ManagedSections } from './ManagedSections';
+import { NewsletterForm } from './NewsletterForm';
 
 export function SiteFooter() {
   const { data: s } = useQuery(settingsQuery);
   const logo = s?.footer_logo_url || s?.logo_url || DEFAULT_LOGO;
+  const footer = useQuery(pageQuery('footer'));
   const socials = [
     ["Facebook", s?.facebook_url],
     ["X", s?.x_url],
@@ -17,13 +21,14 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-navy text-primary-foreground">
+      {footer.data && <ManagedSections document={documentFrom(footer.data.live)} />}
       <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="inline-flex rounded-2xl bg-background p-3">
             <img src={logo} alt={s?.org_name ?? "Servio Hope Foundation"} width={120} height={120} loading="lazy" className="h-28 w-28 object-contain" />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-            {s?.org_name ?? "Servio Hope Foundation"} ({s?.abbreviation ?? "SHF"}) — a humanitarian and charitable foundation based in {s?.country ?? "Uganda"}.
+            {s?.footer_text || `${s?.org_name ?? "Servio Hope Foundation"} (${s?.abbreviation ?? "SHF"}) — a humanitarian and charitable foundation based in ${s?.country ?? "Uganda"}.`}
           </p>
           <p className="mt-2 text-xs text-primary-foreground/60">
             Status: {s?.legal_status ?? "—"}
@@ -54,11 +59,12 @@ export function SiteFooter() {
               ))}
             </ul>
           )}
+          {s?.newsletter_enabled && <div className="mt-6"><h2 className="font-semibold">Newsletter</h2>{s.newsletter_intro && <p className="mt-2 text-sm">{s.newsletter_intro}</p>}<NewsletterForm /></div>}
         </div>
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="container-site flex flex-col gap-2 py-6 text-xs text-primary-foreground/60 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {s?.org_name ?? "Servio Hope Foundation"}. {s?.motto}</p>
+          <p>{s?.copyright_text || `© ${new Date().getFullYear()} ${s?.org_name ?? "Servio Hope Foundation"}. ${s?.motto ?? ''}`}</p>
           <Link to="/auth" className="hover:text-gold">Staff sign in</Link>
         </div>
       </div>

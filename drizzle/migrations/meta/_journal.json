@@ -50,6 +50,20 @@
       "when": 1796282277719,
       "tag": "0006_complete_administration",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796643775165,
+      "tag": "0007_administrative_publishing_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796643845868,
+      "tag": "0008_audited_case_access_and_donation_controls",
+      "breakpoints": true
     }
   ]
 }
