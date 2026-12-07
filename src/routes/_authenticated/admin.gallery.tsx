@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useRoles } from '@/lib/roles';
+import { canManage } from '@/lib/admin-permissions';
 import { slugify } from '@/lib/site';
 import { albumSchema, mediaDetailsSchema, mediaCanPublish, GALLERY_CATEGORIES } from '@/lib/gallery-rules';
 import { uploadGalleryFile, GALLERY_ACCEPT } from '@/lib/gallery-upload';
@@ -33,7 +34,7 @@ type AlbumDraft = Partial<GalleryAlbum>;
 function GalleryAdmin() {
   const roles = useRoles();
   if (roles.isLoading) return <p className="text-muted-foreground">Loading…</p>;
-  if (!roles.data?.roles.includes('admin')) return <p className="text-muted-foreground">Only administrators can manage the media gallery.</p>;
+  if (!canManage(roles.data?.roles ?? [], 'gallery')) return <p className="text-muted-foreground">Access is not approved.</p>;
   return <Manager />;
 }
 

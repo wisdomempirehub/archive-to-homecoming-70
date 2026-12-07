@@ -11,6 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { settingsQuery, type Settings } from "@/lib/site";
 import { useRoles } from "@/lib/roles";
+import { safeNavigationUrl } from '@/lib/admin-permissions';
+import { RevisionHistory } from '@/components/admin/RevisionHistory';
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
   head: () => ({ meta: [{ title: "Site settings — Servio Hope Foundation" }, { name: "description", content: "Manage foundation information and branding." }, { property: "og:title", content: "Site settings — Servio Hope Foundation" }, { property: "og:description", content: "Manage foundation information and branding." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -49,6 +51,16 @@ const SECTIONS: { title: string; fields: { k: K; label: string; type?: "textarea
     { k: "header_logo_url", label: "Header logo", type: "image" }, { k: "footer_logo_url", label: "Footer logo", type: "image" },
     { k: "favicon_url", label: "Favicon (square)", type: "image" }, { k: "og_image_url", label: "Social sharing image", type: "image" },
   ]},
+  { title: "Footer & search appearance", fields: [
+    { k: 'footer_text', label: 'Footer description', type: 'textarea' },
+    { k: 'copyright_text', label: 'Copyright text' },
+    { k: 'seo_title', label: 'Default homepage SEO title' },
+    { k: 'seo_description', label: 'Default homepage SEO description', type: 'textarea' },
+  ]},
+  { title: 'Newsletter & maintenance', fields: [
+    { k: 'newsletter_intro', label: 'Newsletter introduction', type: 'textarea' },
+    { k: 'maintenance_message', label: 'Maintenance message', type: 'textarea' },
+  ]},
 ];
 
 function SettingsPage() {
@@ -57,11 +69,13 @@ function SettingsPage() {
   const isAdmin = roles.data?.roles.includes("admin");
   const q = useQuery(settingsQuery);
   const [form, setForm] = useState<Partial<Settings>>({});
+  const [history, setHistory] = useState(false);
   useEffect(() => { if (q.data) setForm(q.data); }, [q.data]);
 
   const save = useMutation({
     mutationFn: async () => {
       const { id, updated_at, ...rest } = form as Settings;
+      for (const [key, value] of Object.entries(rest)) if (key.endsWith('_url') && value && typeof value === 'string' && !safeNavigationUrl(value)) throw new Error('Use HTTPS or a safe internal path for website links.');
       const { error } = await supabase.from("site_settings").update(rest).eq("id", 1);
       if (error) throw error;
     },
@@ -79,6 +93,8 @@ function SettingsPage() {
       </div>
       {!isAdmin && <p className="mt-4 rounded-lg bg-gold/20 p-3 text-sm">Only administrators can change site settings.</p>}
       <div className="mt-5 flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/admin/about">About sections</Link></Button><Button asChild variant="outline"><Link to="/admin/team">Leadership profiles</Link></Button></div>
+      <Button type="button" variant="outline" className="mt-4" onClick={() => setHistory(!history)}>Previous versions</Button>
+      {history && <RevisionHistory table="site_settings" recordId="1" onRestore={snapshot => { setForm(snapshot as Partial<Settings>); setHistory(false); }} />}
       <fieldset disabled={!isAdmin} className="mt-6 space-y-6">
         {SECTIONS.map((sec) => (
           <section key={sec.title} className="rounded-2xl border bg-card p-6">
@@ -100,6 +116,13 @@ function SettingsPage() {
             </div>
           </section>
         ))}
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="mb-5 text-lg font-bold text-navy">Website controls</h2>
+          <div className="space-y-4">
+            <Label htmlFor="palette">Website colours</Label><select id="palette" className="h-10 w-full rounded-md border bg-background px-3" value={form.brand_palette ?? 'foundation'} onChange={e => setForm(s => ({ ...s, brand_palette: e.target.value }))}><option value="foundation">Foundation — navy, emerald and gold</option><option value="forest">Forest — green, charcoal and yellow</option><option value="ocean">Ocean — teal, ink and coral</option></select>
+            {(['newsletter_enabled', 'donation_enabled', 'maintenance_mode'] as const).map(k => <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!form[k]} onChange={e => { if (k === 'maintenance_mode' && e.target.checked && !confirm('Temporarily hide the public website? Administrators can still sign in.')) return; setForm(s => ({ ...s, [k]: e.target.checked })); }} />{{ newsletter_enabled: 'Enable newsletter subscriptions', donation_enabled: 'Accept donation pledges', maintenance_mode: 'Enable maintenance mode' }[k]}</label>)}
+          </div>
+        </section>
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="mb-1 text-lg font-bold text-navy">Contact page map</h2>
           <p className="mb-5 text-sm text-muted-foreground">The map shows only when the location is confirmed and both coordinates are filled in.</p>

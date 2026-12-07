@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useRoles } from "@/lib/roles";
+import { asJson } from "@/lib/cms";
 import { ASSISTANCE_CATEGORIES, ASSISTANCE_STATUSES, ASSISTANCE_STATUS_LABELS, type AssistanceCategory, type AssistanceRequest, type AssistanceStatus } from "@/lib/assistance";
 
 export const Route = createFileRoute("/_authenticated/admin/assistance")({
@@ -31,19 +32,19 @@ function AssistanceAdmin() {
   const q = useQuery({
     queryKey: ["admin", "assistance"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("assistance_requests").select("*").order("created_at", { ascending: false });
+      const { data, error } = await supabase.rpc("read_assistance_cases");
       if (error) throw error;
       return data as AssistanceRequest[];
     },
   });
   const inv = () => qc.invalidateQueries({ queryKey: ["admin", "assistance"] });
   const update = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Partial<AssistanceRequest> }) => { const { error } = await supabase.from("assistance_requests").update(patch).eq("id", id); if (error) throw error; },
+    mutationFn: async ({ id, patch }: { id: string; patch: Partial<AssistanceRequest> }) => { const { error } = await supabase.rpc("update_assistance_case", { _id: id, _patch: asJson(patch) }); if (error) throw error; },
     onSuccess: () => { toast.success("Saved"); inv(); },
     onError: (e: Error) => toast.error(e.message),
   });
   const del = useMutation({
-    mutationFn: async (id: string) => { const { error } = await supabase.from("assistance_requests").delete().eq("id", id); if (error) throw error; },
+    mutationFn: async (id: string) => { const { error } = await supabase.rpc("delete_assistance_case", { _id: id }); if (error) throw error; },
     onSuccess: () => { toast.success("Request deleted"); inv(); },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -82,7 +83,7 @@ function AssistanceAdmin() {
             <ul className="divide-y">
               {items.map((r) => (
                 <li key={r.id}>
-                  <button className="flex w-full items-start gap-4 p-4 text-left" onClick={() => setOpenId(openId === r.id ? null : r.id)} aria-expanded={openId === r.id}>
+                  <button className="flex w-full items-start gap-4 p-4 text-left" onClick={async () => { if (openId !== r.id) { const log = await supabase.rpc('record_admin_access', { _module: 'assistance', _record_id: r.id }); if (log.error) { toast.error('Could not record case access.'); return; } } setOpenId(openId === r.id ? null : r.id); }} aria-expanded={openId === r.id}>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold text-navy">{r.full_name}{r.community_name && <span className="font-normal text-muted-foreground"> · {r.community_name}</span>}</p>
                       <p className="truncate text-sm text-muted-foreground">{ASSISTANCE_CATEGORIES[r.category as AssistanceCategory]}{r.assigned_to && ` · Assigned to ${r.assigned_to}`}</p>

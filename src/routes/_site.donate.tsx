@@ -29,7 +29,7 @@ function Donate() {
       <PageHero eyebrow="Donate" title="Your support inspires hope" intro={s?.donate_intro} image={heroImg} />
       <section className="container-site max-w-3xl space-y-10 py-20">
         <CauseMatcher />
-        <DonationForm />
+        {s?.donation_enabled !== false ? <DonationForm /> : <p className="text-center text-muted-foreground">Donation pledges are temporarily closed. Contact the foundation for assistance.</p>}
         <p className="text-center text-sm text-muted-foreground">
           Want to see where the need is greatest right now? <Link to="/campaigns" className="font-semibold text-emerald hover:underline">Browse our active fundraising campaigns</Link>.
         </p>

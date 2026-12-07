@@ -111,6 +111,7 @@ function RootComponent() {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      if (event === 'SIGNED_IN') queueMicrotask(() => { void supabase.rpc('record_admin_access', { _module: 'login' }); });
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

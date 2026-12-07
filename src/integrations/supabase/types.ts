@@ -267,6 +267,8 @@ export type Database = {
           draft: NonNullable<Json>
           id: string
           live: Json | null
+          live_seo_description: string
+          live_seo_title: string
           module: string
           page_key: string
           published: boolean
@@ -280,6 +282,8 @@ export type Database = {
           draft?: NonNullable<Json>
           id?: string
           live?: Json | null
+          live_seo_description?: string
+          live_seo_title?: string
           module?: string
           page_key: string
           published?: boolean
@@ -292,6 +296,8 @@ export type Database = {
           draft?: NonNullable<Json>
           id?: string
           live?: Json | null
+          live_seo_description?: string
+          live_seo_title?: string
           module?: string
           page_key?: string
           published?: boolean
@@ -1394,6 +1400,10 @@ export type Database = {
     }
     Functions: {
       accept_admin_invitation: { Args: { _hash: string }; Returns: undefined }
+      assistance_pending_count: {
+        Args: { _from?: string; _to?: string }
+        Returns: number
+      }
       can_manage: {
         Args: { _module: string; _user_id: string }
         Returns: boolean
@@ -1406,6 +1416,7 @@ export type Database = {
         Args: { _email: string; _hash: string; _roles: string[] }
         Returns: string
       }
+      delete_assistance_case: { Args: { _id: string }; Returns: undefined }
       event_registration_count: { Args: { _event_id: string }; Returns: number }
       gallery_album_visible: { Args: { _id: string }; Returns: boolean }
       gallery_set_featured: { Args: { _item_id: string }; Returns: undefined }
@@ -1417,11 +1428,49 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      read_assistance_cases: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          archived: boolean
+          assigned_to: string
+          category: string
+          community_name: string | null
+          consent: boolean
+          country: string
+          created_at: string
+          description: string
+          district: string | null
+          email: string | null
+          full_name: string
+          id: string
+          internal_notes: string
+          outcome: string
+          phone: string | null
+          preferred_contact: string
+          requester_type: string
+          status: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "assistance_requests"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       record_admin_access: {
         Args: { _module: string; _record_id?: string }
         Returns: undefined
       }
       revoke_admin_invitation: { Args: { _id: string }; Returns: undefined }
+      update_assistance_case: {
+        Args: { _id: string; _patch: Json }
+        Returns: undefined
+      }
+      update_page_seo: {
+        Args: { _description: string; _key: string; _title: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:

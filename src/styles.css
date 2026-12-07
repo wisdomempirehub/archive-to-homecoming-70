@@ -149,3 +149,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+[data-palette="forest"] { --navy: oklch(0.3 0.055 155); --emerald: oklch(0.48 0.12 145); --gold: oklch(0.81 0.15 90); --ink: oklch(0.25 0.015 155); --primary: var(--navy); --secondary: var(--emerald); --accent: var(--gold); }
+[data-palette="ocean"] { --navy: oklch(0.34 0.07 205); --emerald: oklch(0.5 0.09 190); --gold: oklch(0.75 0.12 35); --ink: oklch(0.26 0.03 210); --primary: var(--navy); --secondary: var(--emerald); --accent: var(--gold); }

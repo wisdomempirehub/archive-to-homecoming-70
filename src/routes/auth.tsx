@@ -30,7 +30,7 @@ const schema = z.object({
 
 function AuthPage() {
   const nav = useNavigate();
-  const [mode, setMode] = useState<"in" | "up" | "reset">("in");
+  const [mode, setMode] = useState<"in" | "reset">("in");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -56,11 +56,6 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword(p.data);
         if (error) throw error;
         nav({ to: "/admin" });
-      } else {
-        const { data, error } = await supabase.auth.signUp({ ...p.data, options: { emailRedirectTo: `${window.location.origin}/admin` } });
-        if (error) throw error;
-        if (data.session) nav({ to: "/admin" });
-        else toast.success("Check your email to confirm your account.");
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -83,19 +78,17 @@ function AuthPage() {
         <div className="w-full max-w-md rounded-3xl bg-card p-8 shadow-soft">
           <img src={DEFAULT_LOGO} alt="Servio Hope Foundation" className="mx-auto h-24 w-24 object-contain" />
           <h2 className="mt-4 text-center text-2xl font-bold text-navy">
-            {mode === "in" ? "Staff sign in" : mode === "up" ? "Create staff account" : "Reset password"}
+            {mode === "in" ? "Staff sign in" : "Reset password"}
           </h2>
-          {mode === "up" && <p className="mt-2 text-center text-sm text-muted-foreground">New accounts need approval from an administrator. </p>}
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="email" required /></div>
             {mode !== "reset" && (
-              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete={mode === "in" ? "current-password" : "new-password"} required minLength={8} /></div>
+              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete="current-password" required minLength={8} /></div>
             )}
-            <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : mode === "up" ? "Create account" : "Send reset link"}</Button>
+            <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Send reset link"}</Button>
           </form>
           <div className="mt-5 flex flex-col items-center gap-2 text-sm">
             {mode !== "in" && <button className="text-emerald hover:underline" onClick={() => setMode("in")}>Back to sign in</button>}
-            {mode === "in" && <button className="text-emerald hover:underline" onClick={() => setMode("up")}>Create a staff account</button>}
             {mode === "in" && <button className="text-muted-foreground hover:underline" onClick={() => setMode("reset")}>Forgot password?</button>}
           </div>
         </div>
