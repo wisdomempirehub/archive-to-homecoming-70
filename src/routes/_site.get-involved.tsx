@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -8,12 +9,13 @@ import { VolunteerForm } from "@/components/site/VolunteerForm";
 import youthImg from "@/assets/youth.jpg";
 
 export const Route = createFileRoute("/_site/get-involved")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('get-involved')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Get Involved — Volunteer or Partner | Servio Hope Foundation" },
-      { name: "description", content: "Volunteer your time and skills, or partner with Servio Hope Foundation." },
-      { property: "og:title", content: "Get Involved — Servio Hope Foundation" },
-      { property: "og:description", content: "Volunteer or partner with us." },
+      { title: loaderData?.seo_title || "Get Involved — Volunteer or Partner | Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Volunteer your time and skills, or partner with Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "Get Involved — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Volunteer or partner with us." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { HandHeart } from "lucide-react";
@@ -9,12 +10,13 @@ import { CauseMatcher } from "@/components/site/CauseMatcher";
 import { DonationForm } from "@/components/site/DonationForm";
 
 export const Route = createFileRoute("/_site/donate")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('donate')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Donate — Support Servio Hope Foundation" },
-      { name: "description", content: "Support Servio Hope Foundation's work in education, healthcare, youth empowerment and community development." },
-      { property: "og:title", content: "Donate — Servio Hope Foundation" },
-      { property: "og:description", content: "Help us serve communities in Uganda." },
+      { title: loaderData?.seo_title || "Donate — Support Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Support Servio Hope Foundation's work in education, healthcare, youth empowerment and community development." },
+      { property: "og:title", content: loaderData?.seo_title || "Donate — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Help us serve communities in Uganda." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

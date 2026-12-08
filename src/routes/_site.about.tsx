@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, UserRound } from "lucide-react";
@@ -8,12 +9,13 @@ import { aboutQuery, teamQuery } from "@/lib/foundation";
 import communityImg from "@/assets/community.jpg";
 
 export const Route = createFileRoute("/_site/about")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('about')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "About Us — Servio Hope Foundation" },
-      { name: "description", content: "Learn about Servio Hope Foundation's mission, vision and values, and our ambition to serve communities in Uganda and across Africa." },
-      { property: "og:title", content: "About Servio Hope Foundation" },
-      { property: "og:description", content: "Our mission, vision and values." },
+      { title: loaderData?.seo_title || "About Us — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Learn about Servio Hope Foundation's mission, vision and values, and our ambition to serve communities in Uganda and across Africa." },
+      { property: "og:title", content: loaderData?.seo_title || "About Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Our mission, vision and values." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

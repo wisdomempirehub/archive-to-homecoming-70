@@ -12,12 +12,13 @@ import { pageQuery, documentFrom } from '@/lib/cms';
 import { ManagedSections } from '@/components/site/ManagedSections';
 
 export const Route = createFileRoute("/_site/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('home')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Servio Hope Foundation (SHF) — Serving Humanity. Inspiring Hope." },
-      { name: "description", content: "A Ugandan humanitarian foundation working in education, healthcare, youth empowerment and community development." },
-      { property: "og:title", content: "Servio Hope Foundation — Serving Humanity. Inspiring Hope." },
-      { property: "og:description", content: "Education, healthcare, youth empowerment and community development in Uganda and beyond." },
+      { title: loaderData?.seo_title || "Servio Hope Foundation (SHF) — Serving Humanity. Inspiring Hope." },
+      { name: "description", content: loaderData?.seo_description || "A Ugandan humanitarian foundation working in education, healthcare, youth empowerment and community development." },
+      { property: "og:title", content: loaderData?.seo_title || "Servio Hope Foundation — Serving Humanity. Inspiring Hope." },
+      { property: "og:description", content: loaderData?.seo_description || "Education, healthcare, youth empowerment and community development in Uganda and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

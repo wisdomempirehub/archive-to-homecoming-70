@@ -46,10 +46,11 @@
 - [x] Phase 14: Admin dashboard — staff access management added
 
 # Phase 14: Complete administration upgrade
-- [ ] Real-data overview, charts, activity, notifications, date filters and exports.
-- [ ] Section-based homepage builder with draft/live preview and publication controls.
-- [ ] Reusable page publishing, revision restoration, impact and publications management.
-- [ ] Navigation, footer, SEO, newsletter and expanded website settings.
-- [ ] Least-privilege multi-role permissions on routes, records, storage and server functions.
-- [ ] Secure invitations, multifactor authentication and immutable audit history.
-- [ ] Verify authorized flows, denied access, public read-back and phone layout.
+- [x] Real-data overview, charts, activity, notifications, date filters and exports.
+- [x] Section-based homepage builder with draft/live preview and publication controls.
+- [x] Reusable page publishing, revision restoration, impact and publications management.
+- [x] Navigation, footer, SEO, newsletter and expanded website settings.
+- [x] Least-privilege multi-role permissions on routes, records, storage and server functions.
+- [x] Secure single-use invitations, authenticator interface and immutable audit history.
+- [x] Verify authorized publishing, denied finance/case/role operations, public read-back, single-use invitations, audit mutation denial and phone layout.
+- [ ] Verify authenticator enrollment with a normal password-authenticated account; temporary testing sessions are rejected by the authentication service.

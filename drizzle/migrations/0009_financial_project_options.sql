@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION public.financial_project_options() RETURNS TABLE(id uuid,title text) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NOT public.can_manage(auth.uid(),'finances') THEN RAISE EXCEPTION 'Finance authorization required'; END IF; RETURN QUERY SELECT p.id,p.title FROM public.projects p ORDER BY p.title; END $$;
+REVOKE ALL ON FUNCTION public.financial_project_options() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.financial_project_options() TO authenticated;

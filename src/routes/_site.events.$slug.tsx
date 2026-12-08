@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -14,12 +15,13 @@ import { EmptyState } from "@/components/site/ui";
 import { LinkedGallery } from "@/components/site/GalleryGrid";
 
 export const Route = createFileRoute("/_site/events/$slug")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('events.$slug')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Event — Servio Hope Foundation" },
-      { name: "description", content: "Event details and registration for a Servio Hope Foundation event." },
-      { property: "og:title", content: "Event — Servio Hope Foundation" },
-      { property: "og:description", content: "See the details and register for this event." },
+      { title: loaderData?.seo_title || "Event — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Event details and registration for a Servio Hope Foundation event." },
+      { property: "og:title", content: loaderData?.seo_title || "Event — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "See the details and register for this event." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
