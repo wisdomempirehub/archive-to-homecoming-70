@@ -25,6 +25,7 @@ const LINKS=[
  {to:'/admin/projects',label:'Projects',icon:FolderKanban,module:'projects'},
  {to:'/admin/donations',label:'Donations',icon:HandHeart,module:'donations'},
  {to:'/admin/campaigns',label:'Fundraising Campaigns',icon:Megaphone,module:'campaigns'},
+ {to:'/admin/finances',label:'Project Financial Records',icon:BarChart3,module:'finances'},
  {to:'/admin/volunteers',label:'Volunteers',icon:Users,module:'volunteers'},
  {to:'/admin/assistance',label:'Assistance Requests',icon:LifeBuoy,module:'assistance'},
  {to:'/admin/events',label:'Events',icon:CalendarDays,module:'events'},

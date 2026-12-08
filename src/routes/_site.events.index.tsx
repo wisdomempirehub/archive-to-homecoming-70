@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -9,12 +10,13 @@ import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/_site/events/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('events')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Events — Servio Hope Foundation" },
-      { name: "description", content: "Upcoming community events, outreaches and gatherings by Servio Hope Foundation in Uganda. Register online." },
-      { property: "og:title", content: "Events — Servio Hope Foundation" },
-      { property: "og:description", content: "Join upcoming Servio Hope Foundation events across Uganda." },
+      { title: loaderData?.seo_title || "Events — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Upcoming community events, outreaches and gatherings by Servio Hope Foundation in Uganda. Register online." },
+      { property: "og:title", content: loaderData?.seo_title || "Events — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Join upcoming Servio Hope Foundation events across Uganda." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

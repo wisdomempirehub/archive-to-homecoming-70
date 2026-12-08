@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
@@ -7,12 +8,13 @@ import { ListBody } from "@/components/site/ListPage";
 import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/_site/campaigns/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('campaigns')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Fundraising Campaigns — Servio Hope Foundation" },
-      { name: "description", content: "Active fundraising campaigns from Servio Hope Foundation in Uganda. Track verified progress and support a cause." },
-      { property: "og:title", content: "Fundraising Campaigns — Servio Hope Foundation" },
-      { property: "og:description", content: "Support verified fundraising campaigns in education, healthcare, youth empowerment and community development." },
+      { title: loaderData?.seo_title || "Fundraising Campaigns — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Active fundraising campaigns from Servio Hope Foundation in Uganda. Track verified progress and support a cause." },
+      { property: "og:title", content: loaderData?.seo_title || "Fundraising Campaigns — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Support verified fundraising campaigns in education, healthcare, youth empowerment and community development." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

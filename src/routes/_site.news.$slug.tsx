@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -31,12 +32,13 @@ function Share({ title }: { title: string }) {
 }
 
 export const Route = createFileRoute("/_site/news/$slug")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('news.$slug')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Article — Servio Hope Foundation" },
-      { name: "description", content: "A story from Servio Hope Foundation." },
-      { property: "og:title", content: "Article — Servio Hope Foundation" },
-      { property: "og:description", content: "Read this story from Servio Hope Foundation." },
+      { title: loaderData?.seo_title || "Article — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "A story from Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "Article — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Read this story from Servio Hope Foundation." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

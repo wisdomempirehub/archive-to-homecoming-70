@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { postsQuery } from "@/lib/site";
@@ -8,12 +9,13 @@ import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/_site/news/")({
   validateSearch: (s: Record<string, unknown>): { category?: string } => (typeof s["category"] === "string" ? { category: s["category"] } : {}),
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('news')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "News & Stories — Servio Hope Foundation" },
-      { name: "description", content: "Foundation news, humanitarian stories, events and announcements from Servio Hope Foundation." },
-      { property: "og:title", content: "News & Stories — Servio Hope Foundation" },
-      { property: "og:description", content: "Stories and updates from our work." },
+      { title: loaderData?.seo_title || "News & Stories — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Foundation news, humanitarian stories, events and announcements from Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "News & Stories — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Stories and updates from our work." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

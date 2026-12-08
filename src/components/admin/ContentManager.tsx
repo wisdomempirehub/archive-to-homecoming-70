@@ -21,6 +21,7 @@ import { partnerSchema } from "@/lib/partnerships";
 import { useRoles } from '@/lib/roles';
 import { canManage } from '@/lib/admin-permissions';
 import { RevisionHistory } from './RevisionHistory';
+import { saveRecordDraft, readRecordDraft, clearRecordDraft } from '@/lib/content-drafts';
 
 export type Field =
   | { name: string; label: string; type: "text" | "textarea" | "longtext" | "number" | "image" | "date"; required?: boolean }
@@ -91,6 +92,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
         ? await supabase.from(table).update(payload as never).eq("id", payload.id).select("id").single()
         : await supabase.from(table).insert(payload as never).select("id").single();
       if (error) throw new Error(error.code === "23505" ? "That slug is already in use." : error.message);
+      if (saved) await clearRecordDraft(table, saved.id);
       if (table === "projects" && saved && canFinance) {
         setEditing(previous => previous ? { ...previous, id: saved.id } : previous);
         const result = await supabase.from("project_finances").upsert({ ...finance, project_id: saved.id });
@@ -163,7 +165,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
                   <span className={`hidden rounded-full px-2.5 py-1 text-xs font-semibold sm:inline ${r.published ? "bg-emerald text-secondary-foreground" : "bg-muted text-muted-foreground"}`}>{r.archived ? "Archived" : r.published ? "Published" : "Draft"}</span>
                   {table === "projects" && <Button variant="ghost" size="icon" disabled={archive.isPending} aria-label={r.archived ? "Restore project" : "Archive project"} title={r.archived ? "Restore project" : "Archive project"} onClick={() => archive.mutate(r)}>{r.archived ? <ArchiveRestore /> : <Archive />}</Button>}
                   <Button variant="ghost" size="icon" disabled={toggle.isPending || !!r.archived} aria-label={r.published ? "Unpublish" : approvalRequired ? "Approve and publish" : "Publish"} title={r.published ? "Unpublish" : approvalRequired ? "Approve and publish" : "Publish"} onClick={() => toggle.mutate(r)}>{r.published ? <EyeOff /> : <Eye />}</Button>
-                  <Button variant="ghost" size="icon" aria-label="Edit" onClick={() => setEditing(r)}><Pencil /></Button>
+                  <Button variant="ghost" size="icon" aria-label="Edit" onClick={async () => { try { const draft = await readRecordDraft(table, r.id); setEditing({ ...r, ...draft, id: r.id }); if (draft) toast.info("Saved draft loaded"); } catch { toast.error("Could not load draft"); } }}><Pencil /></Button>
                   <Button variant="ghost" size="icon" aria-label="Delete" onClick={() => setDeleting(r)}><Trash2 className="text-destructive" /></Button>
                 </li>
               );
@@ -206,7 +208,7 @@ export function ContentManager({ table, title, singular, fields, orderBy = "sort
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>Cancel</Button>
-            <Button variant="outline" disabled={save.isPending} onClick={() => editing && save.mutate({ ...editing, published: false })}>Save draft</Button>
+            <Button variant="outline" disabled={save.isPending} onClick={async () => { if (!editing) return; if (!editing.id) { save.mutate({ ...editing, published: false }); return; } try { const { finance, ...draft } = editing; await saveRecordDraft(table, editing.id, draft); toast.success("Draft saved; the published version is unchanged"); setEditing(null); } catch { toast.error("Could not save draft"); } }}>Save draft</Button>
             <Button type="submit" form="cm-form" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save"}</Button>
           </DialogFooter>
         </DialogContent>

@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter, Youtube } from "lucide-react";
@@ -6,12 +7,13 @@ import { PageHero } from "@/components/site/ui";
 import { MessageForm } from "@/components/site/MessageForm";
 
 export const Route = createFileRoute("/_site/contact")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('contact')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Contact Us — Servio Hope Foundation" },
-      { name: "description", content: "Get in touch with Servio Hope Foundation in Uganda." },
-      { property: "og:title", content: "Contact — Servio Hope Foundation" },
-      { property: "og:description", content: "Send us a message." },
+      { title: loaderData?.seo_title || "Contact Us — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Get in touch with Servio Hope Foundation in Uganda." },
+      { property: "og:title", content: loaderData?.seo_title || "Contact — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Send us a message." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

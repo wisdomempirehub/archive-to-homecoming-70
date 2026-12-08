@@ -308,6 +308,34 @@ export type Database = {
         }
         Relationships: []
       }
+      content_drafts: {
+        Row: {
+          id: string
+          module: string
+          record_id: string
+          snapshot: NonNullable<Json>
+          table_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          module: string
+          record_id: string
+          snapshot: NonNullable<Json>
+          table_name: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          module?: string
+          record_id?: string
+          snapshot?: NonNullable<Json>
+          table_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       content_revisions: {
         Row: {
           actor_id: string | null
@@ -1418,6 +1446,13 @@ export type Database = {
       }
       delete_assistance_case: { Args: { _id: string }; Returns: undefined }
       event_registration_count: { Args: { _event_id: string }; Returns: number }
+      financial_project_options: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          title: string
+        }[]
+      }
       gallery_album_visible: { Args: { _id: string }; Returns: boolean }
       gallery_set_featured: { Args: { _item_id: string }; Returns: undefined }
       has_role: {

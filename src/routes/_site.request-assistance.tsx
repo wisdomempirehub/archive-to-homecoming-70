@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute } from "@tanstack/react-router";
 import { Lock, Info } from "lucide-react";
 import { PageHero } from "@/components/site/ui";
@@ -5,12 +6,13 @@ import { AssistanceForm } from "@/components/site/AssistanceForm";
 import communityImg from "@/assets/community.jpg";
 
 export const Route = createFileRoute("/_site/request-assistance")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('request-assistance')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Request Assistance | Servio Hope Foundation" },
-      { name: "description", content: "Individuals and community representatives can privately request education, healthcare, youth or community support from Servio Hope Foundation." },
-      { property: "og:title", content: "Request Assistance — Servio Hope Foundation" },
-      { property: "og:description", content: "Privately request support from Servio Hope Foundation." },
+      { title: loaderData?.seo_title || "Request Assistance | Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Individuals and community representatives can privately request education, healthcare, youth or community support from Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "Request Assistance — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Privately request support from Servio Hope Foundation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

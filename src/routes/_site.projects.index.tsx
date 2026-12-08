@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { projectsQuery } from "@/lib/site";
@@ -6,12 +7,13 @@ import { ListBody } from "@/components/site/ListPage";
 import communityImg from "@/assets/community.jpg";
 
 export const Route = createFileRoute("/_site/projects/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('projects')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Projects — Servio Hope Foundation" },
-      { name: "description", content: "Planned, ongoing and completed projects of Servio Hope Foundation." },
-      { property: "og:title", content: "Projects — Servio Hope Foundation" },
-      { property: "og:description", content: "See our projects in communities." },
+      { title: loaderData?.seo_title || "Projects — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Planned, ongoing and completed projects of Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "Projects — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "See our projects in communities." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -21,7 +21,9 @@ import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as SiteContactRouteImport } from './routes/_site.contact'
 import { Route as SiteDonateRouteImport } from './routes/_site.donate'
 import { Route as SiteGetInvolvedRouteImport } from './routes/_site.get-involved'
+import { Route as SiteImpactRouteImport } from './routes/_site.impact'
 import { Route as SitePartnershipsRouteImport } from './routes/_site.partnerships'
+import { Route as SitePublicationsRouteImport } from './routes/_site.publications'
 import { Route as SiteRequestAssistanceRouteImport } from './routes/_site.request-assistance'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAboutRouteImport } from './routes/_authenticated/admin.about'
@@ -30,6 +32,7 @@ import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCampaignsRouteImport } from './routes/_authenticated/admin.campaigns'
 import { Route as AuthenticatedAdminDonationsRouteImport } from './routes/_authenticated/admin.donations'
 import { Route as AuthenticatedAdminEventsRouteImport } from './routes/_authenticated/admin.events'
+import { Route as AuthenticatedAdminFinancesRouteImport } from './routes/_authenticated/admin.finances'
 import { Route as AuthenticatedAdminFooterRouteImport } from './routes/_authenticated/admin.footer'
 import { Route as AuthenticatedAdminGalleryRouteImport } from './routes/_authenticated/admin.gallery'
 import { Route as AuthenticatedAdminHomepageRouteImport } from './routes/_authenticated/admin.homepage'
@@ -122,9 +125,19 @@ const SiteGetInvolvedRoute = SiteGetInvolvedRouteImport.update({
   path: '/get-involved',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteImpactRoute = SiteImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SitePartnershipsRoute = SitePartnershipsRouteImport.update({
   id: '/partnerships',
   path: '/partnerships',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePublicationsRoute = SitePublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteRequestAssistanceRoute = SiteRequestAssistanceRouteImport.update({
@@ -169,6 +182,12 @@ const AuthenticatedAdminEventsRoute =
   AuthenticatedAdminEventsRouteImport.update({
     id: '/events',
     path: '/events',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFinancesRoute =
+  AuthenticatedAdminFinancesRouteImport.update({
+    id: '/finances',
+    path: '/finances',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminFooterRoute =
@@ -363,7 +382,9 @@ export interface FileRoutesByFullPath {
   '/contact': typeof SiteContactRoute
   '/donate': typeof SiteDonateRoute
   '/get-involved': typeof SiteGetInvolvedRoute
+  '/impact': typeof SiteImpactRoute
   '/partnerships': typeof SitePartnershipsRoute
+  '/publications': typeof SitePublicationsRoute
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
@@ -371,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/finances': typeof AuthenticatedAdminFinancesRoute
   '/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/admin/gallery': typeof AuthenticatedAdminGalleryRoute
   '/admin/homepage': typeof AuthenticatedAdminHomepageRoute
@@ -416,7 +438,9 @@ export interface FileRoutesByTo {
   '/contact': typeof SiteContactRoute
   '/donate': typeof SiteDonateRoute
   '/get-involved': typeof SiteGetInvolvedRoute
+  '/impact': typeof SiteImpactRoute
   '/partnerships': typeof SitePartnershipsRoute
+  '/publications': typeof SitePublicationsRoute
   '/request-assistance': typeof SiteRequestAssistanceRoute
   '/admin/about': typeof AuthenticatedAdminAboutRoute
   '/admin/assistance': typeof AuthenticatedAdminAssistanceRoute
@@ -424,6 +448,7 @@ export interface FileRoutesByTo {
   '/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/admin/finances': typeof AuthenticatedAdminFinancesRoute
   '/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/admin/gallery': typeof AuthenticatedAdminGalleryRoute
   '/admin/homepage': typeof AuthenticatedAdminHomepageRoute
@@ -472,7 +497,9 @@ export interface FileRoutesById {
   '/_site/contact': typeof SiteContactRoute
   '/_site/donate': typeof SiteDonateRoute
   '/_site/get-involved': typeof SiteGetInvolvedRoute
+  '/_site/impact': typeof SiteImpactRoute
   '/_site/partnerships': typeof SitePartnershipsRoute
+  '/_site/publications': typeof SitePublicationsRoute
   '/_site/request-assistance': typeof SiteRequestAssistanceRoute
   '/_site/': typeof SiteIndexRoute
   '/_authenticated/admin/about': typeof AuthenticatedAdminAboutRoute
@@ -481,6 +508,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/campaigns': typeof AuthenticatedAdminCampaignsRoute
   '/_authenticated/admin/donations': typeof AuthenticatedAdminDonationsRoute
   '/_authenticated/admin/events': typeof AuthenticatedAdminEventsRoute
+  '/_authenticated/admin/finances': typeof AuthenticatedAdminFinancesRoute
   '/_authenticated/admin/footer': typeof AuthenticatedAdminFooterRoute
   '/_authenticated/admin/gallery': typeof AuthenticatedAdminGalleryRoute
   '/_authenticated/admin/homepage': typeof AuthenticatedAdminHomepageRoute
@@ -529,7 +557,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/donate'
     | '/get-involved'
+    | '/impact'
     | '/partnerships'
+    | '/publications'
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
@@ -537,6 +567,7 @@ export interface FileRouteTypes {
     | '/admin/campaigns'
     | '/admin/donations'
     | '/admin/events'
+    | '/admin/finances'
     | '/admin/footer'
     | '/admin/gallery'
     | '/admin/homepage'
@@ -582,7 +613,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/donate'
     | '/get-involved'
+    | '/impact'
     | '/partnerships'
+    | '/publications'
     | '/request-assistance'
     | '/admin/about'
     | '/admin/assistance'
@@ -590,6 +623,7 @@ export interface FileRouteTypes {
     | '/admin/campaigns'
     | '/admin/donations'
     | '/admin/events'
+    | '/admin/finances'
     | '/admin/footer'
     | '/admin/gallery'
     | '/admin/homepage'
@@ -637,7 +671,9 @@ export interface FileRouteTypes {
     | '/_site/contact'
     | '/_site/donate'
     | '/_site/get-involved'
+    | '/_site/impact'
     | '/_site/partnerships'
+    | '/_site/publications'
     | '/_site/request-assistance'
     | '/_site/'
     | '/_authenticated/admin/about'
@@ -646,6 +682,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/campaigns'
     | '/_authenticated/admin/donations'
     | '/_authenticated/admin/events'
+    | '/_authenticated/admin/finances'
     | '/_authenticated/admin/footer'
     | '/_authenticated/admin/gallery'
     | '/_authenticated/admin/homepage'
@@ -777,11 +814,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteGetInvolvedRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/impact': {
+      id: '/_site/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof SiteImpactRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/partnerships': {
       id: '/_site/partnerships'
       path: '/partnerships'
       fullPath: '/partnerships'
       preLoaderRoute: typeof SitePartnershipsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/publications': {
+      id: '/_site/publications'
+      path: '/publications'
+      fullPath: '/publications'
+      preLoaderRoute: typeof SitePublicationsRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/request-assistance': {
@@ -838,6 +889,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/admin/events'
       preLoaderRoute: typeof AuthenticatedAdminEventsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/finances': {
+      id: '/_authenticated/admin/finances'
+      path: '/finances'
+      fullPath: '/admin/finances'
+      preLoaderRoute: typeof AuthenticatedAdminFinancesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/footer': {
@@ -1081,6 +1139,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCampaignsRoute: typeof AuthenticatedAdminCampaignsRoute
   AuthenticatedAdminDonationsRoute: typeof AuthenticatedAdminDonationsRoute
   AuthenticatedAdminEventsRoute: typeof AuthenticatedAdminEventsRoute
+  AuthenticatedAdminFinancesRoute: typeof AuthenticatedAdminFinancesRoute
   AuthenticatedAdminFooterRoute: typeof AuthenticatedAdminFooterRoute
   AuthenticatedAdminGalleryRoute: typeof AuthenticatedAdminGalleryRoute
   AuthenticatedAdminHomepageRoute: typeof AuthenticatedAdminHomepageRoute
@@ -1111,6 +1170,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCampaignsRoute: AuthenticatedAdminCampaignsRoute,
   AuthenticatedAdminDonationsRoute: AuthenticatedAdminDonationsRoute,
   AuthenticatedAdminEventsRoute: AuthenticatedAdminEventsRoute,
+  AuthenticatedAdminFinancesRoute: AuthenticatedAdminFinancesRoute,
   AuthenticatedAdminFooterRoute: AuthenticatedAdminFooterRoute,
   AuthenticatedAdminGalleryRoute: AuthenticatedAdminGalleryRoute,
   AuthenticatedAdminHomepageRoute: AuthenticatedAdminHomepageRoute,
@@ -1153,7 +1213,9 @@ interface SiteRouteChildren {
   SiteContactRoute: typeof SiteContactRoute
   SiteDonateRoute: typeof SiteDonateRoute
   SiteGetInvolvedRoute: typeof SiteGetInvolvedRoute
+  SiteImpactRoute: typeof SiteImpactRoute
   SitePartnershipsRoute: typeof SitePartnershipsRoute
+  SitePublicationsRoute: typeof SitePublicationsRoute
   SiteRequestAssistanceRoute: typeof SiteRequestAssistanceRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCampaignsSlugRoute: typeof SiteCampaignsSlugRoute
@@ -1176,7 +1238,9 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteContactRoute: SiteContactRoute,
   SiteDonateRoute: SiteDonateRoute,
   SiteGetInvolvedRoute: SiteGetInvolvedRoute,
+  SiteImpactRoute: SiteImpactRoute,
   SitePartnershipsRoute: SitePartnershipsRoute,
+  SitePublicationsRoute: SitePublicationsRoute,
   SiteRequestAssistanceRoute: SiteRequestAssistanceRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteCampaignsSlugRoute: SiteCampaignsSlugRoute,

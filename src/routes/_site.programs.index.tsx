@@ -1,3 +1,4 @@
+import { pageQuery } from '@/lib/cms';
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { programsQuery } from "@/lib/site";
@@ -7,12 +8,13 @@ import youthImg from "@/assets/youth.jpg";
 import { programmeImage } from "@/lib/programmes";
 
 export const Route = createFileRoute("/_site/programs/")({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('programs')),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Programmes — Servio Hope Foundation" },
-      { name: "description", content: "Education, healthcare, youth empowerment and community development programmes by Servio Hope Foundation." },
-      { property: "og:title", content: "Our Programmes — Servio Hope Foundation" },
-      { property: "og:description", content: "Explore our four focus areas." },
+      { title: loaderData?.seo_title || "Programmes — Servio Hope Foundation" },
+      { name: "description", content: loaderData?.seo_description || "Education, healthcare, youth empowerment and community development programmes by Servio Hope Foundation." },
+      { property: "og:title", content: loaderData?.seo_title || "Our Programmes — Servio Hope Foundation" },
+      { property: "og:description", content: loaderData?.seo_description || "Explore our four focus areas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
