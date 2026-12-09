@@ -54,3 +54,8 @@
 - [x] Secure single-use invitations, authenticator interface and immutable audit history.
 - [x] Verify authorized publishing, denied finance/case/role operations, public read-back, single-use invitations, audit mutation denial and phone layout.
 - [ ] Verify authenticator enrollment with a normal password-authenticated account; temporary testing sessions are rejected by the authentication service.
+
+# Phase 17: Mobile experience
+- [ ] Improve phone/tablet navigation, touch targets, form layouts and admin dialogs.
+- [ ] Optimize new photographs, responsive bundled imagery and public query reuse without caching private records persistently.
+- [ ] Verify public phone/tablet layouts, donation and volunteer interactions, galleries and authenticated administration.

@@ -57,7 +57,7 @@ export function DonationForm() {
 
   if (done)
     return (
-      <div className="rounded-3xl border bg-card p-8 text-center shadow-soft md:p-12" role="status">
+      <div className="rounded-3xl border bg-card p-5 sm:p-8 text-center shadow-soft md:p-12" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald" aria-hidden />
         <h2 className="mt-4 text-2xl font-bold text-navy">Thank you, {form.is_anonymous ? "friend" : form.donor_name.split(" ")[0]}!</h2>
         <p className="prose-body mx-auto mt-3 max-w-md">
@@ -70,7 +70,7 @@ export function DonationForm() {
 
   return (
     <form
-      className="rounded-3xl border bg-card p-8 shadow-soft md:p-12"
+      className="rounded-3xl border bg-card p-5 sm:p-8 shadow-soft md:p-12"
       onSubmit={(e) => { e.preventDefault(); submit.mutate(); }}
     >
       <HandHeart className="h-10 w-10 text-gold" aria-hidden />
@@ -84,9 +84,9 @@ export function DonationForm() {
           <legend className="text-sm font-semibold text-navy">How often?</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {Object.entries(frequencies).map(([value, label]) => (
-              <button key={value} type="button" onClick={() => set("frequency", value)}
+              <Button variant="outline" key={value} type="button" onClick={() => set("frequency", value)}
                 className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition-colors", form.frequency === value ? "border-emerald bg-emerald text-secondary-foreground" : "hover:bg-soft")}
-                aria-pressed={form.frequency === value}>{label}</button>
+                aria-pressed={form.frequency === value}>{label}</Button>
             ))}
           </div>
         </fieldset>
@@ -95,9 +95,9 @@ export function DonationForm() {
           <legend className="text-sm font-semibold text-navy">What should your gift support?</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {Object.entries(designations).map(([value, label]) => (
-              <button key={value} type="button" onClick={() => set("designation", value)}
+              <Button variant="outline" key={value} type="button" onClick={() => set("designation", value)}
                 className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition-colors", form.designation === value ? "border-emerald bg-emerald text-secondary-foreground" : "hover:bg-soft")}
-                aria-pressed={form.designation === value}>{label}</button>
+                aria-pressed={form.designation === value}>{label}</Button>
             ))}
           </div>
           {form.designation === "programme" && (
@@ -124,15 +124,15 @@ export function DonationForm() {
 
         <div>
           <Label htmlFor="d-amount" className="text-sm font-semibold text-navy">Amount</Label>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {QUICK_AMOUNTS.map((amount) => (
-              <button key={amount} type="button" onClick={() => set("amount", amount)}
+              <Button variant="outline" key={amount} type="button" onClick={() => set("amount", amount)}
                 className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition-colors", form.amount === amount ? "border-gold bg-gold text-ink" : "hover:bg-soft")}
-                aria-pressed={form.amount === amount}>{amount.toLocaleString()}</button>
+                aria-pressed={form.amount === amount}>{amount.toLocaleString()}</Button>
             ))}
           </div>
-          <div className="mt-3 flex gap-2">
-            <Input id="d-amount" type="number" min={1} required className="h-10" placeholder="Custom amount"
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+            <Input id="d-amount" type="number" inputMode="decimal" min={1} required className="h-10" placeholder="Custom amount"
               value={form.amount} onChange={(e) => set("amount", e.target.value === "" ? "" : Number(e.target.value))} />
             <select aria-label="Currency" className="h-10 rounded-md border bg-background px-3 text-sm"
               value={form.currency} onChange={(e) => set("currency", e.target.value)}>
@@ -142,10 +142,10 @@ export function DonationForm() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5"><Label htmlFor="d-name">Your name</Label><Input id="d-name" required maxLength={120} value={form.donor_name} onChange={(e) => set("donor_name", e.target.value)} /></div>
-          <div className="space-y-1.5"><Label htmlFor="d-email">Email</Label><Input id="d-email" type="email" required maxLength={200} value={form.donor_email} onChange={(e) => set("donor_email", e.target.value)} /></div>
-          <div className="space-y-1.5"><Label htmlFor="d-phone">Phone (optional)</Label><Input id="d-phone" type="tel" maxLength={40} value={form.donor_phone} onChange={(e) => set("donor_phone", e.target.value)} /></div>
-          <label className="flex items-end gap-2 pb-2 text-sm">
+          <div className="space-y-1.5"><Label htmlFor="d-name">Your name</Label><Input id="d-name" autoComplete="name" required maxLength={120} value={form.donor_name} onChange={(e) => set("donor_name", e.target.value)} /></div>
+          <div className="space-y-1.5"><Label htmlFor="d-email">Email</Label><Input id="d-email" autoComplete="email" type="email" required maxLength={200} value={form.donor_email} onChange={(e) => set("donor_email", e.target.value)} /></div>
+          <div className="space-y-1.5"><Label htmlFor="d-phone">Phone (optional)</Label><Input id="d-phone" autoComplete="tel" type="tel" maxLength={40} value={form.donor_phone} onChange={(e) => set("donor_phone", e.target.value)} /></div>
+          <label className="flex min-h-11 items-center gap-3 text-sm">
             <input type="checkbox" checked={form.is_anonymous} onChange={(e) => set("is_anonymous", e.target.checked)} />
             Keep my donation anonymous
           </label>

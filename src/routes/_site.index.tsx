@@ -10,6 +10,7 @@ import communityImg from "@/assets/community.jpg";
 import youthImg from "@/assets/youth.jpg";
 import { pageQuery, documentFrom } from '@/lib/cms';
 import { ManagedSections } from '@/components/site/ManagedSections';
+import { SiteImage } from '@/components/site/SiteImage';
 
 export const Route = createFileRoute("/_site/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery('home')),
@@ -46,10 +47,10 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[86vh] items-center overflow-hidden text-primary-foreground">
-        <img src={s?.hero_image_url || heroImg} alt="Children walking to school at sunrise in rural Uganda" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <section className="relative isolate flex min-h-[70svh] items-center overflow-hidden text-primary-foreground md:min-h-[78svh]">
+        <SiteImage src={s?.hero_image_url || heroImg} alt="Children walking to school at sunrise in rural Uganda" width={1920} height={1088} loading="eager" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="container-site py-24">
+        <div className="container-site py-12 sm:py-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold backdrop-blur animate-rise">
             {s?.org_name ?? "Servio Hope Foundation"} · {s?.country ?? "Uganda"}
           </p>
@@ -57,7 +58,7 @@ function Home() {
             <div className="mt-6 max-w-3xl space-y-4"><Skeleton className="h-16 w-full bg-primary-foreground/20" /><Skeleton className="h-6 w-2/3 bg-primary-foreground/20" /></div>
           ) : (
             <>
-              <h1 className="mt-6 max-w-4xl text-5xl font-extrabold leading-[1.05] md:text-7xl animate-rise">{s?.hero_title}</h1>
+              <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight sm:text-5xl md:text-7xl animate-rise">{s?.hero_title}</h1>
               <p className="mt-6 max-w-2xl text-lg text-primary-foreground/85 md:text-xl animate-rise">{s?.hero_subtitle}</p>
             </>
           )}
@@ -72,8 +73,8 @@ function Home() {
       <section className="bg-background py-20 md:py-28">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
-            <img src={communityImg} alt="A community health worker speaking with a mother and baby" width={1280} height={960} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
-            <img src={youthImg} alt="Young people learning skills together" width={1280} height={960} loading="lazy" className="absolute -bottom-10 -right-4 hidden w-1/2 rounded-2xl border-8 border-background object-cover shadow-lift md:block" />
+            <SiteImage src={communityImg} alt="A community health worker speaking with a mother and baby" width={1280} height={960} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lift" />
+            <SiteImage src={youthImg} alt="Young people learning skills together" width={1280} height={960} sizes="25vw" className="absolute -bottom-10 -right-4 hidden w-1/2 rounded-2xl border-8 border-background object-cover shadow-lift md:block" />
           </div>
           <div>
             <p className="eyebrow">Who we are</p>

@@ -22,6 +22,7 @@ export const settingsQuery = queryOptions({
 
 export const programsQuery = queryOptions({
   queryKey: ["programs", "public"],
+  staleTime: 60_000,
   queryFn: async () => {
     const { data, error } = await supabase
       .from("programs").select("*").eq("published", true).order("sort_order").order("title");
@@ -32,6 +33,7 @@ export const programsQuery = queryOptions({
 
 export const projectsQuery = queryOptions({
   queryKey: ["projects", "public"],
+  staleTime: 60_000,
   queryFn: async () => {
     const { data, error } = await supabase
       .from("projects").select("*").eq("published", true).eq("archived", false).order("sort_order").order("title");
@@ -49,7 +51,7 @@ export const postsQuery = queryOptions({
     if (error) throw error;
     return data;
   },
-  staleTime: 0,
+  staleTime: 30_000,
   refetchInterval: 60_000,
 });
 

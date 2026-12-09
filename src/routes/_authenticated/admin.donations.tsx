@@ -98,9 +98,9 @@ function DonationsAdmin() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div><h1 className="text-3xl font-extrabold text-navy">Donations</h1><p className="text-muted-foreground">Pledges, offline gifts and verified contributions. Donor details are visible to staff only.</p></div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-start gap-2 sm:justify-end">
           <Button variant="outline" onClick={exportCsv} disabled={!items.length}><Download /> Export CSV</Button>
           <Button onClick={() => setRecording(EMPTY_OFFLINE)}><Plus /> Record offline donation</Button>
         </div>

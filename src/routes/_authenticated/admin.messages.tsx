@@ -53,7 +53,7 @@ function Messages() {
             <ul className="divide-y">
               {items.map((m) => (
                 <li key={m.id} className={m.is_read ? "" : "bg-soft"}>
-                  <button className="flex w-full items-start gap-4 p-4 text-left" onClick={() => { setOpenId(openId === m.id ? null : m.id); if (!m.is_read) markRead.mutate({ id: m.id, is_read: true }); }} aria-expanded={openId === m.id}>
+                  <Button variant="ghost" className="grid h-auto w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 whitespace-normal rounded-none p-4 text-left sm:flex" onClick={() => { setOpenId(openId === m.id ? null : m.id); if (!m.is_read) markRead.mutate({ id: m.id, is_read: true }); }} aria-expanded={openId === m.id}>
                     {m.is_read ? <MailOpen className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" /> : <Mail className="mt-1 h-4 w-4 shrink-0 text-emerald" />}
                     <div className="min-w-0 flex-1">
                       <p className={`truncate ${m.is_read ? "" : "font-bold"} text-navy`}>{m.name} <span className="font-normal text-muted-foreground">· {m.email}</span></p>
@@ -61,11 +61,11 @@ function Messages() {
                     </div>
                     <span className="hidden shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs capitalize sm:inline">{m.kind}</span>
                     <time className="shrink-0 text-xs text-muted-foreground">{new Date(m.created_at).toLocaleDateString()}</time>
-                  </button>
+                  </Button>
                   {openId === m.id && (
-                    <div className="border-t bg-background px-12 py-5">
+                    <div className="border-t bg-background px-4 py-5 sm:px-12">
                       {m.phone && <p className="text-sm"><strong>Phone:</strong> {m.phone}</p>}
-                      <p className="mt-2 whitespace-pre-wrap text-sm">{m.message}</p>
+                      <p className="mt-2 break-words whitespace-pre-wrap text-sm leading-relaxed">{m.message}</p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <Button asChild size="sm"><a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: " + (m.subject ?? "Your message to Servio Hope Foundation"))}`}>Reply by email</a></Button>
                         <Button size="sm" variant="outline" onClick={() => markRead.mutate({ id: m.id, is_read: false })}>Mark unread</Button>

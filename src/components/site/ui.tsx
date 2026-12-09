@@ -3,15 +3,16 @@ import type { ReactNode } from "react";
 import { ArrowRight, Inbox } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { statusLabel } from "@/lib/site";
+import { SiteImage } from './SiteImage';
 
 export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: string; intro?: string | null | undefined; image?: string | undefined }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy text-primary-foreground">
-      {image && <img src={image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />}
+      {image && <SiteImage src={image} alt="" loading="eager" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />}
       <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-      <div className="container-site py-20 md:py-28">
+      <div className="container-site py-12 sm:py-20 md:py-28">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold animate-rise">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl animate-rise">{title}</h1>
+        <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl md:text-6xl animate-rise">{title}</h1>
         {intro && <p className="mt-5 max-w-2xl text-lg text-primary-foreground/85 animate-rise">{intro}</p>}
       </div>
     </section>
@@ -77,7 +78,7 @@ export function ContentCard({ to, params, title, summary, image, fallback, badge
       className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-soft">
-        <img src={image || fallback} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <SiteImage src={image || fallback} alt="" width={640} height={480} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {badge && <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{statusLabel[badge] ?? badge}</span>}
       </div>
       <div className="flex flex-1 flex-col p-6">

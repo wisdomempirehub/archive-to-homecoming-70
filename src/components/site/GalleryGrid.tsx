@@ -22,7 +22,7 @@ export function GalleryGrid({ items }: { items: PublicMedia[] }) {
     <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(m => <figure key={m.id} className="min-w-0">
         <Button variant="ghost" className="group relative h-auto w-full overflow-hidden rounded-lg bg-soft p-0" aria-label={`Open ${m.kind === 'video' ? 'video' : 'photograph'}: ${m.alt_text}`} onClick={() => setSelected(m.id)}>
-          <img src={m.thumbnail_url} alt={m.alt_text} loading="lazy" width={640} height={480} className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          <img src={m.thumbnail_url} alt={m.alt_text} loading="lazy" decoding="async" width={640} height={480} className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
           {m.kind === 'video' && <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-background/90 p-4 text-emerald"><Play className="h-6 w-6" /></span></span>}
         </Button>
         <figcaption className="mt-3"><p className="text-xs font-semibold uppercase text-emerald">{m.category}{m.kind === 'video' ? ' · Video' : ''}</p><p className="mt-1 break-words text-sm leading-relaxed text-foreground">{m.caption || m.alt_text}</p></figcaption>
@@ -46,7 +46,7 @@ export function AlbumGrid({ albums, items }: PublicGallery) {
     const media = items.filter(m => m.album_id === album.id);
     const cover = media.find(m => m.featured && m.kind === 'photo') ?? media.find(m => m.kind === 'photo') ?? media[0];
     return <Link key={album.id} to="/gallery/$slug" params={{ slug: album.slug }} className="group min-w-0 overflow-hidden rounded-lg border bg-card">
-      <div className="aspect-[4/3] overflow-hidden bg-soft">{cover ? <img src={cover.thumbnail_url} alt={album.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center"><Images className="h-10 w-10 text-emerald" /></div>}</div>
+      <div className="aspect-[4/3] overflow-hidden bg-soft">{cover ? <img src={cover.thumbnail_url} alt={album.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center"><Images className="h-10 w-10 text-emerald" /></div>}</div>
       <div className="p-5"><p className="text-xs font-semibold uppercase text-emerald">{album.category} · {media.length} {media.length === 1 ? 'item' : 'items'}</p><h3 className="mt-2 break-words text-xl font-bold text-navy">{album.title}</h3>{album.description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{album.description}</p>}</div>
     </Link>;
   })}</div>;

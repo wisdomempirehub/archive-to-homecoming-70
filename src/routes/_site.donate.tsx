@@ -35,7 +35,7 @@ function Donate() {
         <p className="text-center text-sm text-muted-foreground">
           Want to see where the need is greatest right now? <Link to="/campaigns" className="font-semibold text-emerald hover:underline">Browse our active fundraising campaigns</Link>.
         </p>
-        <div className="rounded-3xl border bg-card p-8 shadow-soft md:p-12">
+        <div className="rounded-3xl border bg-card p-5 sm:p-8 shadow-soft md:p-12">
           <HandHeart className="h-10 w-10 text-gold" aria-hidden />
           <h2 className="mt-4 text-2xl font-bold text-navy">How to give</h2>
           <p className="prose-body mt-4">{s?.donate_instructions}</p>
