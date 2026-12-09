@@ -102,7 +102,7 @@ export function VolunteerForm() {
         </div>
         {errors["consent"] && <p className="text-sm text-destructive" role="alert">{errors["consent"]}</p>}
       </div>
-      <Button type="submit" variant="emerald" size="lg" disabled={busy} className="justify-self-start">
+      <Button type="submit" variant="emerald" size="lg" disabled={busy} className="w-full sm:w-auto sm:justify-self-start">
         {busy ? "Submitting…" : "Submit application"}
       </Button>
     </form>

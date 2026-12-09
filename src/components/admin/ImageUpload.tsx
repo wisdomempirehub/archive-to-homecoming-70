@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { optimizePhotograph } from '@/lib/image-optimization';
 
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
 const ALLOWED = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"];
@@ -10,9 +11,10 @@ const ALLOWED = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/sv
 export async function uploadMedia(file: File): Promise<string> {
   if (!ALLOWED.includes(file.type)) throw new Error("Please upload a PNG, JPG, WebP, GIF, SVG or ICO image.");
   if (file.size > 10 * 1024 * 1024) throw new Error("Image must be 10MB or smaller.");
-  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+  const body = await optimizePhotograph(file);
+  const ext = body.type === 'image/webp' ? 'webp' : file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
   const path = `${new Date().getFullYear()}/${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+  const { error } = await supabase.storage.from("media").upload(path, body, { contentType: body.type, cacheControl: "31536000" });
   if (error) throw error;
   const { data, error: e2 } = await supabase.storage.from("media").createSignedUrl(path, TEN_YEARS);
   if (e2 || !data) throw e2 ?? new Error("Could not create link");
@@ -36,7 +38,7 @@ export function ImageUpload({ value, onChange, label = "Image", compact }: { val
     }
   }
   return (
-    <div className="flex items-center gap-4">
+    <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
       <div className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-soft ${compact ? "h-16 w-16" : "h-24 w-36"}`}>
         {value ? <img src={value} alt="" className="h-full w-full object-contain" /> : <ImagePlus className="h-6 w-6 text-muted-foreground" aria-hidden />}
       </div>

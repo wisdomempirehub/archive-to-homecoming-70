@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -27,6 +27,14 @@ export function SiteHeader() {
   const navigation = useQuery(pageQuery('navigation'));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = useLocation({ select: location => location.pathname });
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -45,14 +53,14 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-gold focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="container-site flex h-20 items-center justify-between gap-4">
+      <div className="container-site grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-20 sm:justify-between">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={`${s?.org_name ?? "Servio Hope Foundation"} home`}>
-          <img src={logo} alt="" width={56} height={56} className="h-14 w-14 shrink-0 object-contain" />
-          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+          <img src={logo} alt="" width={56} height={56} decoding="async" className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14" />
+          <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-display text-base font-extrabold tracking-tight text-navy">
               {s?.org_name ?? "Servio Hope Foundation"}
             </span>
-            <span className="truncate text-xs text-emerald">{s?.motto ?? "Serving Humanity. Inspiring Hope."}</span>
+            <span className="hidden truncate text-xs text-emerald sm:block">{s?.motto ?? "Serving Humanity. Inspiring Hope."}</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 min-[1600px]:flex">
@@ -71,7 +79,7 @@ export function SiteHeader() {
           <Button asChild variant="gold" className="hidden rounded-full px-5 sm:inline-flex">
             <Link to="/donate">Donate</Link>
           </Button>
-          <button
+          <Button variant="ghost" size="icon"
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft min-[1600px]:hidden"
             aria-expanded={open}
@@ -80,11 +88,11 @@ export function SiteHeader() {
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background min-[1600px]:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-background sm:max-h-[calc(100dvh-5rem)] min-[1600px]:hidden">
           <div className="container-site flex flex-col py-3">
             {navigation.data ? <ConfiguredNavigation mobile onNavigate={() => setOpen(false)} /> : NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-soft" activeProps={{ className: "text-navy bg-soft" }}>

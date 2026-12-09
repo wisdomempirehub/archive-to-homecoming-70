@@ -51,3 +51,5 @@ use the editor.
 - Authenticator enrollment is optional, but verified factors require AAL2 on module operations and admin navigation. Why: accounts that enable MFA cannot bypass verification by directly calling the data API.
 - Initial Super Admin provisioning is a trusted administrative operation only; no public signup path assigns roles. Why: bootstrapping must never let a visitor claim platform control.
 - Public messages are limited to 3 per email per hour by a DB trigger, plus a hidden-field/timing spam trap in MessageForm. Why: no platform rate-limit primitive; user approved this ad-hoc limit.
+- Public bundled photographs use SiteImage for CDN WebP source sets; new raster uploads use browser-side optimization and retain smaller originals. Why: reduce mobile transfers without changing media publication permissions.
+- Reuse public queries in memory only and keep signed gallery links on their existing short refresh cycle; do not persist private records or forms offline. Why: save repeat mobile requests without extending access to sensitive records.
