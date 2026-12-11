@@ -21,16 +21,23 @@ export function ConfiguredNavigation({
 
   const items = p.data.filter((i) => !i.hidden);
 
+  // Desktop: show every visible navigation item as a flat horizontal link.
   if (!mobile) {
     return (
       <>
         {items.map((item) => (
-          <MenuLink key={item.id} item={item} onNavigate={onNavigate} />
+          <MenuLink
+            key={item.id}
+            item={item}
+            onNavigate={onNavigate}
+            mobile={false}
+          />
         ))}
       </>
     );
   }
 
+  // Mobile: keep parent items and their children grouped.
   return (
     <>
       {items
@@ -44,17 +51,30 @@ export function ConfiguredNavigation({
                 </summary>
                 <div className="pl-4">
                   {safeNavigationUrl(i.href) && (
-                    <MenuLink item={i} onNavigate={onNavigate} />
+                    <MenuLink
+                      item={i}
+                      onNavigate={onNavigate}
+                      mobile={true}
+                    />
                   )}
                   {items
                     .filter((c) => c.parent === i.id)
                     .map((c) => (
-                      <MenuLink key={c.id} item={c} onNavigate={onNavigate} />
+                      <MenuLink
+                        key={c.id}
+                        item={c}
+                        onNavigate={onNavigate}
+                        mobile={true}
+                      />
                     ))}
                 </div>
               </details>
             ) : (
-              <MenuLink item={i} onNavigate={onNavigate} />
+              <MenuLink
+                item={i}
+                onNavigate={onNavigate}
+                mobile={true}
+              />
             )}
           </div>
         ))}
@@ -65,14 +85,17 @@ export function ConfiguredNavigation({
 function MenuLink({
   item,
   onNavigate,
+  mobile,
 }: {
   item: MenuItem;
   onNavigate: (() => void) | undefined;
+  mobile: boolean;
 }) {
   if (!safeNavigationUrl(item.href)) return null;
 
-  const className =
-    "flex min-h-11 items-center rounded-md px-1.5 py-2 text-xs font-medium whitespace-nowrap hover:bg-soft";
+  const className = mobile
+    ? "flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-soft"
+    : "flex min-h-11 items-center whitespace-nowrap rounded-md px-1.5 py-2 text-xs font-medium hover:bg-soft";
 
   return item.href.startsWith("/") ? (
     <Link to={item.href} onClick={onNavigate} className={className}>

@@ -1,3 +1,4 @@
+
 import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -27,24 +28,32 @@ export function SiteHeader() {
   const navigation = useQuery(pageQuery("navigation"));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const pathname = useLocation({
+    select: (location) => location.pathname,
+  });
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
+
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [open]);
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
   const logo = s?.header_logo_url || s?.logo_url || DEFAULT_LOGO;
 
   return (
@@ -60,6 +69,7 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
+
       <div className="container-site grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-20 sm:justify-between">
         <Link
           to="/"
@@ -74,6 +84,7 @@ export function SiteHeader() {
             decoding="async"
             className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
           />
+
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-display text-base font-extrabold tracking-tight text-navy">
               {s?.org_name ?? "Servio Hope Foundation"}
@@ -83,7 +94,11 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-0 min-[1000px]:flex">
+
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-0 min-[1000px]:flex"
+        >
           {navigation.data ? (
             <ConfiguredNavigation />
           ) : (
@@ -99,10 +114,16 @@ export function SiteHeader() {
             ))
           )}
         </nav>
+
         <div className="flex items-center gap-2">
-          <Button asChild variant="gold" className="hidden rounded-full px-5 sm:inline-flex">
+          <Button
+            asChild
+            variant="gold"
+            className="hidden rounded-full px-5 sm:inline-flex"
+          >
             <Link to="/donate">Donate</Link>
           </Button>
+
           <Button
             variant="ghost"
             size="icon"
@@ -113,10 +134,15 @@ export function SiteHeader() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </Button>
         </div>
       </div>
+
       {open && (
         <nav
           id="mobile-nav"
@@ -125,7 +151,10 @@ export function SiteHeader() {
         >
           <div className="container-site flex flex-col py-3">
             {navigation.data ? (
-              <ConfiguredNavigation mobile onNavigate={() => setOpen(false)} />
+              <ConfiguredNavigation
+                mobile
+                onNavigate={() => setOpen(false)}
+              />
             ) : (
               NAV.map((n) => (
                 <Link
@@ -139,7 +168,12 @@ export function SiteHeader() {
                 </Link>
               ))
             )}
-            <Button asChild variant="gold" className="mt-2 rounded-full">
+
+            <Button
+              asChild
+              variant="gold"
+              className="mt-2 rounded-full"
+            >
               <Link to="/donate" onClick={() => setOpen(false)}>
                 Donate
               </Link>
