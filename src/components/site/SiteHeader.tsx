@@ -83,7 +83,7 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 min-[1600px]:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0 min-[1000px]:flex">
           {navigation.data ? (
             <ConfiguredNavigation />
           ) : (
@@ -91,7 +91,7 @@ export function SiteHeader() {
               <Link
                 key={n.to}
                 to={n.to}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-soft hover:text-navy"
+                className="rounded-full whitespace-nowrap px-1.5 py-2 text-xs font-medium text-ink/80 transition-colors hover:bg-soft hover:text-navy"
                 activeProps={{ className: "text-navy bg-soft" }}
               >
                 {n.label}
@@ -107,7 +107,7 @@ export function SiteHeader() {
             variant="ghost"
             size="icon"
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft min-[1600px]:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft min-[1000px]:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -121,7 +121,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-background sm:max-h-[calc(100dvh-5rem)] min-[1600px]:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-background sm:max-h-[calc(100dvh-5rem)] min-[1000px]:hidden"
         >
           <div className="container-site flex flex-col py-3">
             {navigation.data ? (
