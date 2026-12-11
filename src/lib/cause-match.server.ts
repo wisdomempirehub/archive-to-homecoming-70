@@ -6,7 +6,9 @@ import type { Database } from "@/integrations/supabase/types";
 
 const schema = z.object({
   intro: z.string(),
-  recommendations: z.array(z.object({ slug: z.string(), reason: z.string(), donation_support: z.string() })),
+  recommendations: z.array(
+    z.object({ slug: z.string(), reason: z.string(), donation_support: z.string() }),
+  ),
 });
 export type CauseMatch = z.infer<typeof schema>;
 
@@ -14,23 +16,33 @@ async function publishedProgrammes() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   const db = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-    global: { fetch: (input, init) => {
-      const h = new Headers(init?.headers);
-      if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-      h.set("apikey", key);
-      return fetch(input, { ...init, headers: h });
-    } },
+    global: {
+      fetch: (input, init) => {
+        const h = new Headers(init?.headers);
+        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
+          h.delete("Authorization");
+        h.set("apikey", key);
+        return fetch(input, { ...init, headers: h });
+      },
+    },
   });
-  const { data, error } = await db.from("programs").select("slug,title,summary,body,objectives,activities").eq("published", true).order("sort_order");
+  const { data, error } = await db
+    .from("programs")
+    .select("slug,title,summary,body,objectives,activities")
+    .eq("published", true)
+    .order("sort_order");
   if (error) throw new Error("Could not load programmes.");
   return data ?? [];
 }
 
-export async function matchCauses(causes: string): Promise<CauseMatch & { programmes: { slug: string; title: string }[] }> {
+export async function matchCauses(
+  causes: string,
+): Promise<CauseMatch & { programmes: { slug: string; title: string }[] }> {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("The recommendation service is not configured.");
   const programmes = await publishedProgrammes();
-  if (!programmes.length) return { intro: "No programmes are published yet.", recommendations: [], programmes: [] };
+  if (!programmes.length)
+    return { intro: "No programmes are published yet.", recommendations: [], programmes: [] };
 
   const provider = createOpenAI({
     baseURL: "https://ai.gateway.lovable.dev/v1",
@@ -47,7 +59,15 @@ Catalogue (JSON lines):
 ${catalogue}`,
     messages: [{ role: "user", content: causes }],
     output: Output.object({ schema }),
-    providerOptions: { openai: { store: false, forceReasoning: true, reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] } },
+    providerOptions: {
+      openai: {
+        store: false,
+        forceReasoning: true,
+        reasoningEffort: "low",
+        reasoningSummary: "auto",
+        include: ["reasoning.encrypted_content"],
+      },
+    },
   });
   let out: CauseMatch;
   try {

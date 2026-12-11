@@ -25,7 +25,10 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link to="/" className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
             Go home
           </Link>
         </div>
@@ -44,16 +47,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-soft px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Something went wrong. You can try again or head back home.</p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong. You can try again or head back home.
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             Try again
           </button>
-          <a href="/" className="inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-medium hover:bg-soft">
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-medium hover:bg-soft"
+          >
             Go home
           </a>
         </div>
@@ -68,7 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Servio Hope Foundation — Serving Humanity. Inspiring Hope." },
-      { name: "description", content: "Servio Hope Foundation (SHF) is a humanitarian foundation in Uganda working in education, healthcare, youth empowerment and community development." },
+      {
+        name: "description",
+        content:
+          "Servio Hope Foundation (SHF) is a humanitarian foundation in Uganda working in education, healthcare, youth empowerment and community development.",
+      },
       { property: "og:site_name", content: "Servio Hope Foundation" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -79,7 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -111,19 +131,27 @@ function RootComponent() {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-      if (event === 'SIGNED_IN') queueMicrotask(() => { void supabase.rpc('record_admin_access', { _module: 'login' }); });
+      if (event === "SIGNED_IN")
+        queueMicrotask(() => {
+          void supabase.rpc("record_admin_access", { _module: "login" });
+        });
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
 
   // Apply admin-configured favicon when set
   useEffect(() => {
-    supabase.from("site_settings").select("favicon_url").eq("id", 1).maybeSingle().then(({ data }) => {
-      if (data?.favicon_url) {
-        const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-        if (link) link.href = data.favicon_url;
-      }
-    });
+    supabase
+      .from("site_settings")
+      .select("favicon_url")
+      .eq("id", 1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data?.favicon_url) {
+          const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+          if (link) link.href = data.favicon_url;
+        }
+      });
   }, []);
 
   return (

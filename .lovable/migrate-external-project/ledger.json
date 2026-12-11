@@ -1,72 +1,72 @@
 [
- {
-  "capability": "code",
-  "source": "TanStack Start app (public site + admin CMS)",
-  "outcome": "migrate",
-  "status": "verified",
-  "next_action": "none"
- },
- {
-  "capability": "schema",
-  "source": "9 SQL migrations (drizzle/migrations)",
-  "outcome": "migrate",
-  "status": "verified",
-  "next_action": "none"
- },
- {
-  "capability": "records",
-  "source": "previous database (no export attached); starter settings/programmes seeded by migration",
-  "outcome": "migrate",
-  "status": "pending",
-  "next_action": "request CSV exports"
- },
- {
-  "capability": "auth identities",
-  "source": "email/password accounts, first signup becomes admin",
-  "outcome": "migrate",
-  "status": "pending",
-  "next_action": "request user export"
- },
- {
-  "capability": "authorization",
-  "source": "user_roles + has_role/is_staff RLS",
-  "outcome": "migrate",
-  "status": "verified",
-  "next_action": "none"
- },
- {
-  "capability": "uploaded file bytes",
-  "source": "private 'media' bucket",
-  "outcome": "migrate",
-  "status": "pending",
-  "next_action": "bucket recreated; old uploaded images/PDFs need export or re-upload; logo falls back to site icon"
- },
- {
-  "capability": "AI cause matcher",
-  "source": "AI Gateway via LOVABLE_API_KEY",
-  "outcome": "preserve",
-  "status": "pending",
-  "next_action": "test live on preview"
- },
- {
-  "capability": "online payments",
-  "source": "none (pledges only)",
-  "outcome": "accepted-absent",
-  "status": "verified",
-  "next_action": "none"
- },
- {
-  "capability": "schedules/webhooks",
-  "source": "none found",
-  "outcome": "accepted-absent",
-  "status": "verified",
-  "next_action": "none"
- },
- {
-  "capability": "verification",
-  "source": "-",
-  "outcome": "migrate",
-  "status": "verified",
-  "next_action": "public pages + admin checked"
- }
+  {
+    "capability": "code",
+    "source": "TanStack Start app (public site + admin CMS)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema",
+    "source": "9 SQL migrations (drizzle/migrations)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "previous database (no export attached); starter settings/programmes seeded by migration",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "request CSV exports"
+  },
+  {
+    "capability": "auth identities",
+    "source": "email/password accounts, first signup becomes admin",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "request user export"
+  },
+  {
+    "capability": "authorization",
+    "source": "user_roles + has_role/is_staff RLS",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "private 'media' bucket",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "bucket recreated; old uploaded images/PDFs need export or re-upload; logo falls back to site icon"
+  },
+  {
+    "capability": "AI cause matcher",
+    "source": "AI Gateway via LOVABLE_API_KEY",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "test live on preview"
+  },
+  {
+    "capability": "online payments",
+    "source": "none (pledges only)",
+    "outcome": "accepted-absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schedules/webhooks",
+    "source": "none found",
+    "outcome": "accepted-absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "public pages + admin checked"
+  }
 ]

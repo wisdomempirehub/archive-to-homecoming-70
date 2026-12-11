@@ -4,7 +4,13 @@ import type { Tables } from "@/integrations/supabase/types";
 export type VolunteerApplication = Tables<"volunteer_applications">;
 export type VolunteerHours = Tables<"volunteer_hours">;
 
-export const VOLUNTEER_STATUSES = ["pending", "under_review", "approved", "rejected", "inactive"] as const;
+export const VOLUNTEER_STATUSES = [
+  "pending",
+  "under_review",
+  "approved",
+  "rejected",
+  "inactive",
+] as const;
 export type VolunteerStatus = (typeof VOLUNTEER_STATUSES)[number];
 
 export const VOLUNTEER_STATUS_LABELS: Record<VolunteerStatus, string> = {
@@ -41,12 +47,37 @@ function csvCell(value: string | number | null | undefined): string {
   return csvSafe(s);
 }
 
-export function volunteerApplicationsCsv(apps: VolunteerApplication[], hoursByApp: Record<string, number>): string {
-  const header = ["Full name", "Email", "Phone", "District", "Country", "Interests", "Skills", "Availability", "Status", "Assigned activities", "Total hours", "Applied on"];
+export function volunteerApplicationsCsv(
+  apps: VolunteerApplication[],
+  hoursByApp: Record<string, number>,
+): string {
+  const header = [
+    "Full name",
+    "Email",
+    "Phone",
+    "District",
+    "Country",
+    "Interests",
+    "Skills",
+    "Availability",
+    "Status",
+    "Assigned activities",
+    "Total hours",
+    "Applied on",
+  ];
   const rows = apps.map((a) => [
-    a.full_name, a.email, a.phone, a.district, a.country, a.interests, a.skills, a.availability,
+    a.full_name,
+    a.email,
+    a.phone,
+    a.district,
+    a.country,
+    a.interests,
+    a.skills,
+    a.availability,
     VOLUNTEER_STATUS_LABELS[a.status as VolunteerStatus] ?? a.status,
-    a.assigned_activities, hoursByApp[a.id] ?? 0, new Date(a.created_at).toISOString().slice(0, 10),
+    a.assigned_activities,
+    hoursByApp[a.id] ?? 0,
+    new Date(a.created_at).toISOString().slice(0, 10),
   ]);
   return [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n");
 }

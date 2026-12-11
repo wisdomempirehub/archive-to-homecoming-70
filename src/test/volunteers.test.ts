@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { volunteerApplicationSchema, volunteerHoursSchema, volunteerApplicationsCsv, VOLUNTEER_STATUSES } from "@/lib/volunteers";
+import {
+  volunteerApplicationSchema,
+  volunteerHoursSchema,
+  volunteerApplicationsCsv,
+  VOLUNTEER_STATUSES,
+} from "@/lib/volunteers";
 import type { VolunteerApplication } from "@/lib/volunteers";
 
 const validApplication = {
@@ -35,34 +40,67 @@ describe("volunteer application validation", () => {
   });
 
   it("rejects an invalid email", () => {
-    expect(volunteerApplicationSchema.safeParse({ ...validApplication, email: "not-an-email" }).success).toBe(false);
+    expect(
+      volunteerApplicationSchema.safeParse({ ...validApplication, email: "not-an-email" }).success,
+    ).toBe(false);
   });
 });
 
 describe("volunteer hours validation", () => {
   it("requires a positive hour count", () => {
-    expect(volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 0, date: "2026-11-01" }).success).toBe(false);
-    expect(volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 2.5, date: "2026-11-01" }).success).toBe(true);
+    expect(
+      volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 0, date: "2026-11-01" })
+        .success,
+    ).toBe(false);
+    expect(
+      volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 2.5, date: "2026-11-01" })
+        .success,
+    ).toBe(true);
   });
 
   it("requires an activity and a YYYY-MM-DD date", () => {
-    expect(volunteerHoursSchema.safeParse({ activity: "", hours: 1, date: "2026-11-01" }).success).toBe(false);
-    expect(volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 1, date: "01/11/2026" }).success).toBe(false);
+    expect(
+      volunteerHoursSchema.safeParse({ activity: "", hours: 1, date: "2026-11-01" }).success,
+    ).toBe(false);
+    expect(
+      volunteerHoursSchema.safeParse({ activity: "Reading club", hours: 1, date: "01/11/2026" })
+        .success,
+    ).toBe(false);
   });
 });
 
 describe("volunteer statuses", () => {
   it("covers pending, under review, approved, rejected and inactive", () => {
-    expect([...VOLUNTEER_STATUSES]).toEqual(["pending", "under_review", "approved", "rejected", "inactive"]);
+    expect([...VOLUNTEER_STATUSES]).toEqual([
+      "pending",
+      "under_review",
+      "approved",
+      "rejected",
+      "inactive",
+    ]);
   });
 });
 
 describe("volunteer CSV export", () => {
   it("includes headers, totals hours and escapes commas and quotes", () => {
     const app = {
-      id: "a1", full_name: 'Nakato, Amina "A"', email: "amina@example.com", phone: null, district: "Kampala", country: "Uganda",
-      interests: "Education", skills: "Teaching", availability: "Weekends", experience: "", motivation: "", consent: true,
-      status: "approved", admin_notes: "", assigned_activities: "Reading club", created_at: "2026-11-01T08:00:00Z", updated_at: "2026-11-01T08:00:00Z",
+      id: "a1",
+      full_name: 'Nakato, Amina "A"',
+      email: "amina@example.com",
+      phone: null,
+      district: "Kampala",
+      country: "Uganda",
+      interests: "Education",
+      skills: "Teaching",
+      availability: "Weekends",
+      experience: "",
+      motivation: "",
+      consent: true,
+      status: "approved",
+      admin_notes: "",
+      assigned_activities: "Reading club",
+      created_at: "2026-11-01T08:00:00Z",
+      updated_at: "2026-11-01T08:00:00Z",
     } as VolunteerApplication;
     const csv = volunteerApplicationsCsv([app], { a1: 7.5 });
     const lines = csv.split("\n");

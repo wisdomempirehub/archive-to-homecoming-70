@@ -9,9 +9,12 @@ export const recommendProgrammes = createServerFn({ method: "POST" })
       return { ok: true as const, ...(await matchCauses(data.causes)) };
     } catch (e) {
       const status = (e as { statusCode?: number }).statusCode;
-      const message = status === 429 ? "Many people are asking right now. Please try again in a minute."
-        : status === 402 || status === 403 ? "Recommendations are temporarily unavailable."
-        : "We couldn't create recommendations. Please try again.";
+      const message =
+        status === 429
+          ? "Many people are asking right now. Please try again in a minute."
+          : status === 402 || status === 403
+            ? "Recommendations are temporarily unavailable."
+            : "We couldn't create recommendations. Please try again.";
       console.error("cause-match", e);
       return { ok: false as const, message };
     }
