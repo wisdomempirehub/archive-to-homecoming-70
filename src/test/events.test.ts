@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { kampalaToIso, isoToKampala, registrationState } from "@/lib/events";
 
-const base = { registration_enabled: true, status: "scheduled", registration_deadline: "2026-12-01T09:00:00.000Z", starts_at: "2026-12-05T07:00:00.000Z", capacity: 2 };
+const base = {
+  registration_enabled: true,
+  status: "scheduled",
+  registration_deadline: "2026-12-01T09:00:00.000Z",
+  starts_at: "2026-12-05T07:00:00.000Z",
+  capacity: 2,
+};
 
 describe("events", () => {
   it("treats entered times as Kampala time (UTC+3)", () => {

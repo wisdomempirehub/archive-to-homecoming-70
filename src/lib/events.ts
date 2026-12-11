@@ -13,7 +13,10 @@ const KAMPALA_OFFSET = "+03:00";
 export const EVENT_STATUSES = ["scheduled", "postponed", "cancelled", "completed"] as const;
 export type EventStatus = (typeof EVENT_STATUSES)[number];
 export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
-  scheduled: "Scheduled", postponed: "Postponed", cancelled: "Cancelled", completed: "Completed",
+  scheduled: "Scheduled",
+  postponed: "Postponed",
+  cancelled: "Cancelled",
+  completed: "Completed",
 };
 
 /** Turn a Kampala wall-clock date + time (YYYY-MM-DD, HH:mm) into an ISO instant. */
@@ -29,10 +32,21 @@ export function isoToKampala(iso: string): { date: string; time: string } {
 }
 
 export function formatEventDate(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", { timeZone: EVENT_TZ, weekday: "short", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: EVENT_TZ,
+    weekday: "short",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(iso));
 }
 export function formatEventTime(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", { timeZone: EVENT_TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: EVENT_TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(iso));
 }
 export function formatEventRange(start: string, end: string): string {
   return `${formatEventDate(start)} · ${formatEventTime(start)}–${formatEventTime(end)} EAT`;
@@ -40,10 +54,18 @@ export function formatEventRange(start: string, end: string): string {
 
 export type RegistrationState = "open" | "closed" | "deadline_passed" | "full" | "not_scheduled";
 
-export function registrationState(e: Pick<EventRow, "registration_enabled" | "status" | "registration_deadline" | "starts_at" | "capacity">, count: number, now = new Date()): RegistrationState {
+export function registrationState(
+  e: Pick<
+    EventRow,
+    "registration_enabled" | "status" | "registration_deadline" | "starts_at" | "capacity"
+  >,
+  count: number,
+  now = new Date(),
+): RegistrationState {
   if (e.status !== "scheduled") return "not_scheduled";
   if (!e.registration_enabled) return "closed";
-  if (now.getTime() > new Date(e.registration_deadline ?? e.starts_at).getTime()) return "deadline_passed";
+  if (now.getTime() > new Date(e.registration_deadline ?? e.starts_at).getTime())
+    return "deadline_passed";
   if (e.capacity != null && count >= e.capacity) return "full";
   return "open";
 }
@@ -60,30 +82,65 @@ export const eventRegistrationSchema = z.object({
 export const eventsQuery = queryOptions({
   queryKey: ["events"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("events").select("*").eq("published", true).eq("archived", false).order("starts_at");
+    const { data, error } = await supabase
+      .from("events")
+      .select("*")
+      .eq("published", true)
+      .eq("archived", false)
+      .order("starts_at");
     if (error) throw error;
     return data;
   },
 });
 
-export const eventQuery = (slug: string) => queryOptions({
-  queryKey: ["events", slug],
-  queryFn: async () => {
-    const { data, error } = await supabase.from("events").select("*").eq("slug", slug).eq("published", true).eq("archived", false).maybeSingle();
-    if (error) throw error;
-    if (!data) return null;
-    const { data: count } = await supabase.rpc("event_registration_count", { _event_id: data.id });
-    return { ...data, registered: count ?? 0 };
-  },
-});
+export const eventQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["events", slug],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("events")
+        .select("*")
+        .eq("slug", slug)
+        .eq("published", true)
+        .eq("archived", false)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      const { data: count } = await supabase.rpc("event_registration_count", {
+        _event_id: data.id,
+      });
+      return { ...data, registered: count ?? 0 };
+    },
+  });
 
 function cell(v: string | number | boolean | null | undefined) {
   const s = v == null ? "" : String(v);
   return csvSafe(s);
 }
 export function attendeesCsv(ev: EventRow, regs: EventRegistration[]): string {
-  const rows = [["Event", "Full name", "Email", "Phone", "Organisation", "Notes", "Registered (EAT)", "Attended"]];
-  for (const r of regs) rows.push([ev.title, r.full_name, r.email, r.phone ?? "", r.organization ?? "", r.notes ?? "", `${formatEventDate(r.created_at)} ${formatEventTime(r.created_at)}`, r.attended ? "Yes" : "No"]);
+  const rows = [
+    [
+      "Event",
+      "Full name",
+      "Email",
+      "Phone",
+      "Organisation",
+      "Notes",
+      "Registered (EAT)",
+      "Attended",
+    ],
+  ];
+  for (const r of regs)
+    rows.push([
+      ev.title,
+      r.full_name,
+      r.email,
+      r.phone ?? "",
+      r.organization ?? "",
+      r.notes ?? "",
+      `${formatEventDate(r.created_at)} ${formatEventTime(r.created_at)}`,
+      r.attended ? "Yes" : "No",
+    ]);
   return rows.map((r) => r.map(cell).join(",")).join("\n");
 }
 

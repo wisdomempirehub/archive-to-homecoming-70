@@ -17,8 +17,10 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gold: "bg-gold text-ink font-semibold shadow-soft hover:brightness-105 hover:-translate-y-0.5 transition-all",
-        emerald: "bg-emerald text-primary-foreground font-semibold shadow-soft hover:brightness-110 hover:-translate-y-0.5 transition-all",
-        heroOutline: "border border-primary-foreground/40 text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/10",
+        emerald:
+          "bg-emerald text-primary-foreground font-semibold shadow-soft hover:brightness-110 hover:-translate-y-0.5 transition-all",
+        heroOutline:
+          "border border-primary-foreground/40 text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/10",
       },
       size: {
         default: "h-9 px-4 py-2",
@@ -43,7 +45,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     return (
-      <Comp data-touch-target="" data-icon-button={size === 'icon' ? '' : undefined} className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <Comp
+        data-touch-target=""
+        data-icon-button={size === "icon" ? "" : undefined}
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        {...props}
+      />
     );
   },
 );
